@@ -9,35 +9,39 @@ const caseRoute = (en) => en ? "/en/case/small-batch-3d-printing/" : "/case/smas
 
 function quoteHtml(page, en) {
   const subject = (en ? "Quote request" : "Offertförfrågan") + " – " + page.label;
-  const message = en ? [
-    "Hello, could you quote unit prices and lead times for the following part?", "",
-    "Quantities to compare (pcs)  __QTY__", "Part number, revision and quantity per file  ",
-    "Application, loads and critical dimensions  ", "Material and colour preferences  ",
-    "Sample needed before production?  ", "Delivery date and location  ", "Previous order, if any  ", "",
-    "Attachments (STEP, STL, drawing, sketch or photo)  ", "", "Company and contact  ",
-  ] : [
-    "Hej! Jag vill gärna ha styckpris och leveranstid för följande detalj.", "",
-    "Antal att jämföra (st)  __QTY__", "Artikel, revision och antal per fil  ",
-    "Användning, belastning och kritiska mått  ", "Önskat material och färg  ",
-    "Behövs en provdetalj före serien?  ", "Önskat leveransdatum och ort  ", "Eventuell tidigare beställning  ", "",
-    "Bifogat underlag (STEP, STL, ritning, skiss eller foto)  ", "", "Företag och kontaktperson  ",
-  ];
-  const template = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message.join("\r\n"))}`;
-  return `<section class="print-quote" id="${en ? "contact" : "kontakt"}" data-card-id="contact" data-print-quote>
+  const t = (sv, english) => en ? english : sv;
+  return `<section class="print-quote" id="${en ? "contact" : "kontakt"}" data-card-id="contact" data-print-inquiry data-language="${page.lang}" data-subject="${esc(subject)}">
       <div>
-        <p class="print-label">${en ? "Request a quote" : "Offertförfrågan"}</p>
-        <h2>${en ? "Compare unit prices" : "Jämför styckpriser"}</h2>
-        <p>${en ? "Tell us what matters for fit and when you need the parts. Attach a STEP or STL file, a sketch or a photo with measurements." : "Beskriv vad som är viktigt för passformen och när ni behöver delarna. Bifoga STEP, STL, en skiss eller ett foto med mått."}</p>
-        <a href="mailto:${address}">${address}</a>
-      </div>
-      <div>
-        <fieldset>
-          <legend>${en ? "Quantities to quote" : "Vilka antal vill du ha pris på?"}</legend>
-          ${quantities.map(q => `<label><input type="checkbox" checked value="${q}"> ${q} ${en ? "pcs" : "st"}</label>`).join("\n          ")}
-          <label class="print-custom">${en ? "Other quantity" : "Eget antal"} <input type="number" inputmode="numeric" min="1" step="1" placeholder="–"></label>
+        <p class="print-label">Innovatio Brutalis · Malmö</p>
+        <h2>${t("Begär offert på 3D-print", "Request a 3D printing quote")}</h2>
+        <p>${t("Välj ett antal eller jämför flera. Vi återkommer med styckpris och leveranstid.", "Choose one quantity or compare several. We’ll reply with unit prices and a lead time.")}</p>
+        <fieldset data-quote-controls hidden>
+          <legend>${t("Vilka antal vill du ha pris på?", "Which quantities should we quote?")}</legend>
+          <div class="quote-options">
+            ${quantities.map(q => `<label><input type="checkbox" autocomplete="off" value="${q}"> ${q} ${t("st", "pcs")}</label>`).join("\n            ")}
+            <label class="print-custom">${t("Eget antal", "Other quantity")} <input type="number" inputmode="numeric" min="1" step="1" autocomplete="off" aria-describedby="quote-count" placeholder="${t("Antal", "Qty")}"></label>
+          </div>
+          <output id="quote-count" aria-live="polite">${t("Inget antal valt", "No quantity selected")}</output>
         </fieldset>
-        <a class="btn print-primary" data-ga-event="quote_request" data-quote-template="${esc(template)}" href="${esc(template.replace("__QTY__", encodeURIComponent(quantities.join(", "))))}">${en ? "Open quote email" : "Öppna offertmejl"}</a>
-        <small>${en ? "You can edit the email and add files before sending." : "Du kan ändra texten och lägga till filer innan du skickar."}</small>
+      </div>
+      <form data-quote-controls hidden novalidate autocomplete="off" method="post">
+        <label>${t("Din e-post", "Your email")}<input type="email" autocomplete="email" required maxlength="254" placeholder="${t("namn@foretag.se", "name@company.com")}"></label>
+        <label>${t("Vad vill du tillverka?", "What would you like to make?")}<textarea data-message required maxlength="2400" rows="5" placeholder="${t("Beskriv detaljen, viktiga mått, material och önskat leveransdatum. Vid återbeställning, ange gärna filversion.", "Describe the part, critical dimensions, material and delivery date. For a repeat order, include the file revision.")}"></textarea></label>
+        <div data-verification></div>
+        <button class="btn print-primary" type="submit">${t("Skicka offertförfrågan", "Send quote request")}</button>
+        <p class="quote-feedback" tabindex="-1" role="status" aria-live="polite"></p>
+        <small>${t("Vi använder din e-post för att svara. Formuläret skyddas av Cloudflare Turnstile.", "We use your email to reply. This form is protected by Cloudflare Turnstile.")} <a href="/integritet/#offert">${t("Integritet", "Privacy (in Swedish)")}</a></small>
+      </form>
+      <div class="quote-alternative">
+        <p class="quote-files">${t("Vill du bifoga STEP, STL, ritning eller foto? Skicka filerna med ditt eget mejlprogram.", "Have a STEP file, STL, drawing or photo? Send attachments using your own email app.")}</p>
+        <a href="mailto:${address}">${address}</a>
+        <details data-quote-controls hidden>
+          <summary>${t("Använd eget mejl eller kopiera texten", "Use your email app or copy the text")}</summary>
+          <label>${t("Ditt mejlutkast", "Your draft")}<textarea data-draft rows="7" readonly></textarea></label>
+          <button type="button" class="btn" data-copy>${t("Kopiera text", "Copy text")}</button>
+          <a data-mail href="mailto:${address}?subject=${encodeURIComponent(subject)}">${t("Öppna i mejlprogram", "Open email app")}</a>
+          <small role="status" data-copy-status></small>
+        </details>
       </div>
     </section>`;
 }

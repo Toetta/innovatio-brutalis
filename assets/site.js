@@ -664,33 +664,6 @@
   wireFixedUiAutoMeasure();
   wireSpotifyAutoRemount();
 
-  // Delegation keeps the editable quote link working after internal navigation.
-  // All fields stay in the browser until the visitor sends their own email.
-  document.documentElement.classList.add("ib-has-js");
-  const updateQuote = (box) => {
-    const link = box.querySelector("a[data-quote-template]");
-    const quantities = Array.from(box.querySelectorAll("input:checked"), (item) => item.value);
-    const other = box.querySelector('input[type="number"]');
-    if (other.value && other.validity.valid) quantities.push(String(other.valueAsNumber));
-    const list = [...new Set(quantities)].join(", ") || "___";
-    link.setAttribute("href", link.dataset.quoteTemplate.replace("__QTY__", encodeURIComponent(list)));
-  };
-  document.addEventListener("input", (event) => {
-    const box = event.target.closest?.("[data-print-quote]");
-    if (box) updateQuote(box);
-  });
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest?.("a[data-quote-template]");
-    if (!link) return;
-    const box = link.closest("[data-print-quote]");
-    if (!box.querySelector('input[type="number"]').reportValidity()) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      return;
-    }
-    updateQuote(box);
-  }, { capture: true });
-
   // --- Analytics (GA4 via gtag) ---
   const gaEvent = (name, params = {}) => {
     try {
@@ -766,6 +739,20 @@
     window.addEventListener("orientationchange", scheduleTopbarMeasure, { passive: true });
     scheduleTopbarMeasure();
   } catch (_) {}
+
+  // The quote form is independent of third-party media consent. A declined
+  // player exits this script early and leaves navigation to the browser.
+  const initPageQuote = async () => {
+    const quote = document.querySelector("[data-print-inquiry]");
+    if (!quote || quote.dataset.ready) return;
+    try {
+      const { initPrintQuote } = await import("/assets/print-quote.js?v=1");
+      initPrintQuote(quote, gaEvent);
+    } catch {
+      // The visible email address remains available if the module cannot load.
+    }
+  };
+  initPageQuote();
 
   // Persistent Spotify embed player (survives PJAX navigation)
   if (!shouldNoopApp()) {
@@ -2301,6 +2288,7 @@
       if (replace) history.replaceState({}, "", u.toString());
       else history.pushState({}, "", u.toString());
       refreshTopbar();
+      await initPageQuote();
       try { window.SiteDeepLinks?.refresh?.(); } catch (_) {}
 
       try { await afterNavigation(u); } catch (_) {}

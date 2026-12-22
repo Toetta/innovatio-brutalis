@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/logo-square-180x180.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#262425">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=quote1">
   <script defer src="/assets/consent.js"></script>
   <link rel="stylesheet" href="/assets/consent.css">
   <script type="application/ld+json">{
@@ -85,7 +85,7 @@
 <body>
   <div class="container">
     <div id="site-topbar"></div>
-    <script defer src="/assets/site.js"></script>
+    <script defer src="/assets/site.js?v=quote1"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
     <section class="print-intro">
       <div class="print-copy">
@@ -127,23 +127,40 @@
         <a href="/print/printfarm/"><strong>Vår printfarm i Malmö</strong><span>Så fördelar vi ett uppdrag på flera 3D-skrivare.</span></a>
       </div>
     </nav>
-    <section class="print-quote" id="kontakt" data-card-id="contact" data-print-quote>
+    <section class="print-quote" id="kontakt" data-card-id="contact" data-print-inquiry data-language="sv" data-subject="Offertförfrågan – 3D-print i småserier">
       <div>
-        <p class="print-label">Offertförfrågan</p>
-        <h2>Jämför styckpriser</h2>
-        <p>Beskriv vad som är viktigt för passformen och när ni behöver delarna. Bifoga STEP, STL, en skiss eller ett foto med mått.</p>
-        <a href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>
-      </div>
-      <div>
-        <fieldset>
+        <p class="print-label">Innovatio Brutalis · Malmö</p>
+        <h2>Begär offert på 3D-print</h2>
+        <p>Välj ett antal eller jämför flera. Vi återkommer med styckpris och leveranstid.</p>
+        <fieldset data-quote-controls hidden>
           <legend>Vilka antal vill du ha pris på?</legend>
-          <label><input type="checkbox" checked value="25"> 25 st</label>
-          <label><input type="checkbox" checked value="100"> 100 st</label>
-          <label><input type="checkbox" checked value="400"> 400 st</label>
-          <label class="print-custom">Eget antal <input type="number" inputmode="numeric" min="1" step="1" placeholder="–"></label>
+          <div class="quote-options">
+            <label><input type="checkbox" autocomplete="off" value="25"> 25 st</label>
+            <label><input type="checkbox" autocomplete="off" value="100"> 100 st</label>
+            <label><input type="checkbox" autocomplete="off" value="400"> 400 st</label>
+            <label class="print-custom">Eget antal <input type="number" inputmode="numeric" min="1" step="1" autocomplete="off" aria-describedby="quote-count" placeholder="Antal"></label>
+          </div>
+          <output id="quote-count" aria-live="polite">Inget antal valt</output>
         </fieldset>
-        <a class="btn print-primary" data-ga-event="quote_request" data-quote-template="mailto:m.arlemark@innovatio-brutalis.se?subject=Offertf%C3%B6rfr%C3%A5gan%20%E2%80%93%203D-print%20i%20sm%C3%A5serier&amp;body=Hej!%20Jag%20vill%20g%C3%A4rna%20ha%20styckpris%20och%20leveranstid%20f%C3%B6r%20f%C3%B6ljande%20detalj.%0D%0A%0D%0AAntal%20att%20j%C3%A4mf%C3%B6ra%20(st)%20%20__QTY__%0D%0AArtikel%2C%20revision%20och%20antal%20per%20fil%20%20%0D%0AAnv%C3%A4ndning%2C%20belastning%20och%20kritiska%20m%C3%A5tt%20%20%0D%0A%C3%96nskat%20material%20och%20f%C3%A4rg%20%20%0D%0ABeh%C3%B6vs%20en%20provdetalj%20f%C3%B6re%20serien%3F%20%20%0D%0A%C3%96nskat%20leveransdatum%20och%20ort%20%20%0D%0AEventuell%20tidigare%20best%C3%A4llning%20%20%0D%0A%0D%0ABifogat%20underlag%20(STEP%2C%20STL%2C%20ritning%2C%20skiss%20eller%20foto)%20%20%0D%0A%0D%0AF%C3%B6retag%20och%20kontaktperson%20%20" href="mailto:m.arlemark@innovatio-brutalis.se?subject=Offertf%C3%B6rfr%C3%A5gan%20%E2%80%93%203D-print%20i%20sm%C3%A5serier&amp;body=Hej!%20Jag%20vill%20g%C3%A4rna%20ha%20styckpris%20och%20leveranstid%20f%C3%B6r%20f%C3%B6ljande%20detalj.%0D%0A%0D%0AAntal%20att%20j%C3%A4mf%C3%B6ra%20(st)%20%2025%2C%20100%2C%20400%0D%0AArtikel%2C%20revision%20och%20antal%20per%20fil%20%20%0D%0AAnv%C3%A4ndning%2C%20belastning%20och%20kritiska%20m%C3%A5tt%20%20%0D%0A%C3%96nskat%20material%20och%20f%C3%A4rg%20%20%0D%0ABeh%C3%B6vs%20en%20provdetalj%20f%C3%B6re%20serien%3F%20%20%0D%0A%C3%96nskat%20leveransdatum%20och%20ort%20%20%0D%0AEventuell%20tidigare%20best%C3%A4llning%20%20%0D%0A%0D%0ABifogat%20underlag%20(STEP%2C%20STL%2C%20ritning%2C%20skiss%20eller%20foto)%20%20%0D%0A%0D%0AF%C3%B6retag%20och%20kontaktperson%20%20">Öppna offertmejl</a>
-        <small>Du kan ändra texten och lägga till filer innan du skickar.</small>
+      </div>
+      <form data-quote-controls hidden novalidate autocomplete="off" method="post">
+        <label>Din e-post<input type="email" autocomplete="email" required maxlength="254" placeholder="namn@foretag.se"></label>
+        <label>Vad vill du tillverka?<textarea data-message required maxlength="2400" rows="5" placeholder="Beskriv detaljen, viktiga mått, material och önskat leveransdatum. Vid återbeställning, ange gärna filversion."></textarea></label>
+        <div data-verification></div>
+        <button class="btn print-primary" type="submit">Skicka offertförfrågan</button>
+        <p class="quote-feedback" tabindex="-1" role="status" aria-live="polite"></p>
+        <small>Vi använder din e-post för att svara. Formuläret skyddas av Cloudflare Turnstile. <a href="/integritet/#offert">Integritet</a></small>
+      </form>
+      <div class="quote-alternative">
+        <p class="quote-files">Vill du bifoga STEP, STL, ritning eller foto? Skicka filerna med ditt eget mejlprogram.</p>
+        <a href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>
+        <details data-quote-controls hidden>
+          <summary>Använd eget mejl eller kopiera texten</summary>
+          <label>Ditt mejlutkast<textarea data-draft rows="7" readonly></textarea></label>
+          <button type="button" class="btn" data-copy>Kopiera text</button>
+          <a data-mail href="mailto:m.arlemark@innovatio-brutalis.se?subject=Offertf%C3%B6rfr%C3%A5gan%20%E2%80%93%203D-print%20i%20sm%C3%A5serier">Öppna i mejlprogram</a>
+          <small role="status" data-copy-status></small>
+        </details>
       </div>
     </section>
     <footer>

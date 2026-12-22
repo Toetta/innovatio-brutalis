@@ -1,6 +1,6 @@
 import { getEnv } from "./env.js";
 
-const sendEmail = async ({ env, from, to, subject, text }) => {
+const sendEmail = async ({ env, from, to, subject, text, replyTo, idempotencyKey }) => {
   const cfg = getEnv(env);
   const provider = cfg.EMAIL_PROVIDER;
 
@@ -19,10 +19,12 @@ const sendEmail = async ({ env, from, to, subject, text }) => {
       headers: {
         authorization: `Bearer ${cfg.RESEND_API_KEY}`,
         "content-type": "application/json",
+        ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
       },
       body: JSON.stringify({
         from,
         to: cleanedRecipients,
+        ...(replyTo ? { reply_to: replyTo } : {}),
         subject,
         text,
       }),
@@ -42,6 +44,18 @@ const parseRecipientList = (value) => String(value || "")
   .split(/[;,\n]/)
   .map((x) => x.trim())
   .filter(Boolean);
+
+// Quote requests can only reach the workshop. The visitor is never a recipient.
+export const sendPrintInquiry = async ({ env, replyTo, text, requestId }) => {
+  const cfg = getEnv(env);
+  if (cfg.EMAIL_PROVIDER !== "resend" || !cfg.EMAIL_FROM || !cfg.RESEND_API_KEY) return false;
+  const result = await sendEmail({
+    env, from: cfg.EMAIL_FROM, to: "m.arlemark@innovatio-brutalis.se",
+    subject: "Offertförfrågan – 3D-print via hemsidan", text, replyTo,
+    idempotencyKey: "print-inquiry/" + requestId,
+  });
+  return result.ok && result.provider === "resend";
+};
 
 export const sendLoginEmail = async ({ env, to, loginUrl }) => {
   const cfg = getEnv(env);

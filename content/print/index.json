@@ -67,10 +67,10 @@
       },
       {
         "id": "project-museum",
-        "photo": "museum",
-        "alt": "Emeka Ogbohs installation As Things Stand på Moderna Museet Malmö",
-        "heading": "Cirka 40 skulpturfigurer",
-        "body": "Vi tillverkade figurerna till Emeka Ogbohs installation *As Things Stand*. [Se uppdraget för Moderna Museet Malmö](/case/moderna-museet-additiv-tillverkning/)."
+        "photo": "moderna-museet-skulptur",
+        "alt": "En av de 40 skulpturerna, en sittande figur med huva som håller fram en skål",
+        "heading": "40 skulpturer till Moderna Museet Malmö",
+        "body": "Vi tillverkade figurerna till Emeka Ogbohs *As Things Stand*. [Se närbilden och hela installationen](/case/moderna-museet-additiv-tillverkning/)."
       }
     ],
     "inlet": "Vi utgick från en Mikuni TM(X) 27 mm med originalgummi och formade kanalen efter det icke-cirkulära utloppet. Den parametriska CAD-modellen kan anpassas för andra förgasare.\n\nVi placerade M8-låsmuttrarna i integrerade fickor, anpassade utskriftsriktningen efter tätningsytorna och tempererade detaljen efter utskrift. Insuget har provkörts i cirka 3 500 km.",
@@ -149,10 +149,10 @@
       },
       {
         "id": "project-museum",
-        "photo": "museum",
-        "alt": "Emeka Ogboh’s installation As Things Stand at Moderna Museet Malmö",
-        "heading": "Around 40 sculptural figures",
-        "body": "We produced the figures for Emeka Ogboh’s installation *As Things Stand* at Moderna Museet Malmö. [Read the project in Swedish](/case/moderna-museet-additiv-tillverkning/)."
+        "photo": "moderna-museet-skulptur",
+        "alt": "One of the 40 sculptures, a seated hooded figure holding out a bowl",
+        "heading": "40 sculptures for Moderna Museet Malmö",
+        "body": "We produced the figures for Emeka Ogboh’s *As Things Stand*. [See a figure up close and the full installation](/en/case/moderna-museet-3d-printed-sculptures/)."
       }
     ],
     "inlet": "We designed the internal channel around the non-circular outlet of a 27 mm Mikuni TM(X) and its original rubber coupling. The parametric CAD model can be adapted to other carburettors.\n\nWe designed recesses for M8 locknuts, chose the print orientation to preserve the sealing surfaces and annealed the part after printing. The inlet has covered approximately 3,500 km in road testing.",
