@@ -74,7 +74,7 @@ function projectsHtml(en, page) {
       <h2>${en ? "From our workshop" : "Från verkstaden"}</h2>
       <div class="print-samples">
         ${page.projects.map(item => `<article data-card-id="${item.id}" id="${item.id}">
-          <img loading="lazy" decoding="async" src="/assets/print/${item.photo}.webp" alt="${esc(item.alt)}">
+          <a class="print-photo" href="/assets/print/${item.photo}.webp"><img loading="lazy" decoding="async" src="/assets/print/${item.photo}.webp" alt="${esc(item.alt)}"></a>
           <h3>${esc(item.heading)}</h3>
           ${renderMarkdown(item.body)}
           ${item.id === "project-quattrini-inlet" ? `<details><summary>${en ? "Design, photos and assembly" : "Konstruktion, foton och montering"}</summary>
@@ -92,6 +92,26 @@ function projectsHtml(en, page) {
     </section>`;
 }
 
+function exampleHtml(example, en) {
+  if (!example) return "";
+  const { id, heading, body, photos } = example;
+  if (!/^[a-z0-9-]+$/.test(id) || !heading || !body || !photos?.length) throw new Error("Incomplete workshop example");
+  return `<section class="print-example" id="${id}">
+      <div>
+        <p class="print-label">${en ? "From our workshop" : "Från verkstaden"}</p>
+        <h2>${esc(heading)}</h2>
+        ${renderMarkdown(body)}
+      </div>
+      <div class="print-photos">
+        ${photos.map(({ photo, alt, portrait }) => {
+          if (!/^[a-z0-9-]+$/.test(photo) || !alt) throw new Error("Invalid workshop image");
+          const src = "/assets/print/" + photo + ".webp";
+          return `<a href="${src}" class="print-photo"><img src="${src}" loading="lazy" decoding="async" width="${portrait ? 1152 : 1536}" height="${portrait ? 1536 : 1152}" alt="${esc(alt)}"></a>`;
+        }).join("\n        ")}
+      </div>
+    </section>`;
+}
+
 function pageContent(page, en, hub, links) {
   const group = hub ? (en ? "What would you like to make?" : "Vad vill ni tillverka?") : (en ? "Related services" : "Relaterade tjänster");
   const directory = `<nav class="print-directory" aria-labelledby="topics">
@@ -100,15 +120,16 @@ function pageContent(page, en, hub, links) {
         <a href="${routeFor(link.slug, page.lang)}"><strong>${esc(link.label)}</strong><span>${esc(link.summary)}</span></a>`).join("")}
       </div>
     </nav>`;
-  if (!hub) return `<article class="print-story">${renderMarkdown(page.body)}</article>
+  const example = exampleHtml(page.example, en);
+  if (!hub) return `<article class="print-story">${renderMarkdown(page.body)}</article>${example ? "\n    " + example : ""}
     ${directory}`;
   return `${directory}
+    ${projectsHtml(en, page)}
     ${farmFigure(en)}
     <div class="print-info" data-card-id="print-capacity" id="print-kapacitet">
       <section id="${en ? "equipment" : "utrustning"}" data-card-id="equipment">${renderMarkdown(page.body)}</section>
       <section data-card-id="print-details">${renderMarkdown(page.materials)}</section>
     </div>
-    ${projectsHtml(en, page)}
     <section class="print-faq" id="${en ? "questions" : "fragor"}">
       <h2>${en ? "Questions about ordering 3D-printed parts" : "Vanliga frågor om att beställa 3D-print"}</h2>
       ${page.faq.map(({question, answer}) => `<details><summary>${esc(question)}</summary><p>${esc(answer)}</p></details>`).join("\n      ")}
@@ -169,6 +190,13 @@ export async function printPages(dir) {
         provider: { "@id": origin + "/#org", "@type": "ProfessionalService", name: "Innovatio Brutalis", url: origin + "/" },
         areaServed, url: origin + route, description: page.description, image: origin + page.image,
       };
+      if (page.example) {
+        schema.subjectOf = {
+          "@type": "CreativeWork", name: page.example.heading, inLanguage: en ? "en" : "sv-SE",
+          url: origin + route + "#" + page.example.id,
+          image: page.example.photos.map(item => origin + "/assets/print/" + item.photo + ".webp"),
+        };
+      }
       const schemas = [schema];
       if (hub) schemas.push({
         "@context": "https://schema.org", "@type": "FAQPage",

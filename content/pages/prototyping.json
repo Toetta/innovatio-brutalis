@@ -11,6 +11,7 @@
     "types": ["Product development", "Prototyping", "Rapid prototyping", "Industrial design", "Engineering", "Mechatronics", "Embedded prototyping", "Functional prototypes", "Low-volume production"]
   },
   "project_links": [
+    {"href": "/en/case/petg-end-caps/", "label": "Metallic silver-grey PETG end caps for two profiles"},
     {"href": "/case/moderna-museet-additiv-tillverkning/", "label": "Moderna Museet Malmö: around 40 3D-printed sculpture figures (Swedish)"},
     {"href": "/en/case/small-batch-3d-printing/", "label": "Over 2,000 parts made in repeat batches"}
   ],

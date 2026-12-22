@@ -19,7 +19,19 @@
     "description": "När kan 3D-print ersätta formsprutning? Jämför verktygskostnad, volym, yta och behov av ändringar innan ni väljer metod för er plastdetalj.",
     "intro": "En första serie kan säljas, monteras eller provas medan konstruktionen fortfarande utvecklas. Med 3D-print kan ni ändra nästa omgång utan att beställa ett nytt formverktyg.",
     "alt": "3D-printat instrumentfäste med infästning och urtag för kabel",
-    "body": "## När passar 3D-print?\n\nEn kapsling som ska finnas med tre olika kontaktöppningar kan tillverkas från tre CAD-varianter. Det kan vara värdefullt när ni ännu inte vet vilken som kommer att sälja mest. 3D-print kan även täcka ett tillfälligt behov medan ni väntar på ett formverktyg.\n\n## När lönar det sig att utreda formsprutning?\n\nEn stabil konstruktion, hög återkommande volym eller särskilda krav på yta och materialegenskaper kan tala för formsprutning. Det finns ingen fast gräns i antal. Lageruppbyggnaden i en FDM-utskrift påverkar både ytstruktur och hållfasthet. Ett godkänt passformsprov behöver därför kompletteras med rätt funktionsprov.\n\n## Jämför totalkostnaden\n\nRäkna för varje alternativ ihop engångskostnader, styckpris gånger antal, efterarbete och eventuella konstruktionsändringar. Använd samma krav på funktion, leverans och kontroll. Jämför gärna första omgången och hela årsbehovet var för sig.\n\nHar ni redan en kalkyl för formsprutning? Skicka önskade antal så tar vi fram ett jämförbart underlag för 3D-print. För plana anliggningsytor och vissa passningar kan [CNC-bearbetning](/cnc/) också vara relevant."
+    "body": "## När passar 3D-print?\n\nEn kapsling som ska finnas med tre olika kontaktöppningar kan tillverkas från tre CAD-varianter. Det kan vara värdefullt när ni ännu inte vet vilken som kommer att sälja mest. 3D-print kan även täcka ett tillfälligt behov medan ni väntar på ett formverktyg.\n\n## När lönar det sig att utreda formsprutning?\n\nEn stabil konstruktion, hög återkommande volym eller särskilda krav på yta och materialegenskaper kan tala för formsprutning. Det finns ingen fast gräns i antal. Lageruppbyggnaden i en FDM-utskrift påverkar både ytstruktur och hållfasthet. Ett godkänt passformsprov behöver därför kompletteras med rätt funktionsprov.\n\n## Jämför totalkostnaden\n\nRäkna för varje alternativ ihop engångskostnader, styckpris gånger antal, efterarbete och eventuella konstruktionsändringar. Använd samma krav på funktion, leverans och kontroll. Jämför gärna första omgången och hela årsbehovet var för sig.\n\nHar ni redan en kalkyl för formsprutning? Skicka önskade antal så tar vi fram ett jämförbart underlag för 3D-print. För plana anliggningsytor och vissa passningar kan [CNC-bearbetning](/cnc/) också vara relevant.",
+    "example": {
+      "id": "snapjack",
+      "heading": "Funktionsprototyp för SnapJack",
+      "body": "Vi 3D-printade delar till en funktionsprototyp för SnapJack. På den monterade prototypen syns förstärkningsribbor, leder och anliggningsytor. Med en fysisk modell går det att prova rörelse och passform innan man bestämmer sig för ett formverktyg.\n\n[Se SnapJack på Instagram](https://www.instagram.com/getsnapjack?jplx=MTh6eWkzeWcyb3RmdQ==).",
+      "photos": [
+        {
+          "photo": "snapjack",
+          "alt": "Grön SnapJack-prototyp med synliga förstärkningsribbor och ledade infästningar",
+          "portrait": true
+        }
+      ]
+    }
   },
   "en": {
     "slug": "alternative-to-injection-moulding",
@@ -30,6 +42,18 @@
     "description": "Compare 3D printing and injection moulding for a short run. Review tooling costs, volumes, surface requirements and the likelihood of design changes.",
     "intro": "If your design is still evolving, a printed run lets you assemble, sell or test parts before committing to a mould. A revised CAD model can be used for the next order.",
     "alt": "Printed instrument mount with a mounting arm and cable opening",
-    "body": "## When does 3D printing make sense?\n\nConsider an enclosure with three possible connector cut-outs. Printing each version from a different CAD model lets you adjust the mix as demand becomes clearer. Printing can also bridge a supply gap while a mould is being made.\n\n## When should you investigate injection moulding?\n\nA stable design, high repeat volumes or specific surface and material requirements can favour moulding. There is no universal break-even quantity. Layer orientation in FDM affects strength and surface texture, so a good fit alone cannot validate how a moulded part will perform.\n\n## Compare total costs\n\nFor each process, add the initial investment, unit cost multiplied by quantity, finishing and likely design changes. Use the same functional, delivery and inspection requirements. Compare the first order separately from the expected annual demand.\n\nIf you already have a moulding estimate, send the relevant quantities for a comparable print quotation. [CNC machining](/en/cnc/) may also suit parts with particular requirements for flat mating surfaces or fits."
+    "body": "## When does 3D printing make sense?\n\nConsider an enclosure with three possible connector cut-outs. Printing each version from a different CAD model lets you adjust the mix as demand becomes clearer. Printing can also bridge a supply gap while a mould is being made.\n\n## When should you investigate injection moulding?\n\nA stable design, high repeat volumes or specific surface and material requirements can favour moulding. There is no universal break-even quantity. Layer orientation in FDM affects strength and surface texture, so a good fit alone cannot validate how a moulded part will perform.\n\n## Compare total costs\n\nFor each process, add the initial investment, unit cost multiplied by quantity, finishing and likely design changes. Use the same functional, delivery and inspection requirements. Compare the first order separately from the expected annual demand.\n\nIf you already have a moulding estimate, send the relevant quantities for a comparable print quotation. [CNC machining](/en/cnc/) may also suit parts with particular requirements for flat mating surfaces or fits.",
+    "example": {
+      "id": "snapjack",
+      "heading": "A functional prototype for SnapJack",
+      "body": "We 3D printed parts for a working SnapJack prototype. The complete assembly shows the reinforcing ribs, pivots and contact surfaces. A physical prototype lets the team check movement and fit before committing to a mould.\n\n[Follow SnapJack on Instagram](https://www.instagram.com/getsnapjack?jplx=MTh6eWkzeWcyb3RmdQ==).",
+      "photos": [
+        {
+          "photo": "snapjack",
+          "alt": "Green SnapJack prototype with visible reinforcing ribs and pivoting joints",
+          "portrait": true
+        }
+      ]
+    }
   }
 }

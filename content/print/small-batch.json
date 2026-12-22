@@ -1,5 +1,5 @@
 {
-  "photo": "serie",
+  "photo": "listavslut-serie",
   "links": [
     "contract",
     "moulding",
@@ -18,8 +18,20 @@
     "heading": "Från provdetalj till småserie",
     "description": "Beställ en provdetalj och jämför styckpris för olika antal. Vi 3D-printar småserier i Malmö och kan anpassa nästa omgång när konstruktionen ändras.",
     "intro": "När ni behöver fler än en prototyp kan vi tillverka samma detalj i omgångar. Ni väljer hur många ni behöver nu och vad ni vill kunna ändra till nästa leverans.",
-    "alt": "Färdiga 3D-printade ställ placerade i rader",
-    "body": "## Vad vill ni kontrollera innan vi startar serien?\n\nEtt lock kan se rätt ut i CAD och ändå vara svårt att snäppa på plats. För en sådan detalj börjar vi gärna med ett prov mot den verkliga motparten. Markera vilka mått, kontaktytor och synliga sidor som avgör om ni kan godkänna provet.\n\n## Så går en återkommande beställning till\n\n1. **Första underlaget.** Skicka en STEP- eller STL-fil, gärna med en ritning för kritiska mått. Vi kan även hjälpa till med [CAD och konstruktion](/engineering/).\n2. **Prov och beslut.** Vi kommer överens om material, utförande och vad ni vill prova. När provet passar kan vi använda samma underlag för serien.\n3. **Nästa omgång.** Ange artikelnummer, revision och antal. Om ni flyttat ett hål eller ändrat väggtjockleken bedömer vi om ett nytt prov behövs.\n\n## Vad kostar 25, 100 eller 400 detaljer?\n\nAntal, materialåtgång, utskriftstid och efterarbete påverkar styckpriset. Be oss räkna på samma underlag för flera antal. Då kan ni jämföra en större beställning med mindre avrop.\n\nI ett av våra projekt har vi tillverkat [över 2 000 exemplar av samma detalj](/case/smaserieproduktion-3d-print/) i flera omgångar. Behöver ni först utveckla funktionen kan vi börja med [en prototyp](/prototypframtagning/)."
+    "alt": "Silvergrå listavslut i PETG ordnade i rader",
+    "body": "## Vad vill ni kontrollera innan vi startar serien?\n\nEtt lock kan se rätt ut i CAD och ändå vara svårt att snäppa på plats. För en sådan detalj börjar vi gärna med ett prov mot den verkliga motparten. Markera vilka mått, kontaktytor och synliga sidor som avgör om ni kan godkänna provet.\n\n## Så går en återkommande beställning till\n\n1. **Första underlaget.** Skicka en STEP- eller STL-fil, gärna med en ritning för kritiska mått. Vi kan även hjälpa till med [CAD och konstruktion](/engineering/).\n2. **Prov och beslut.** Vi kommer överens om material, utförande och vad ni vill prova. När provet passar kan vi använda samma underlag för serien.\n3. **Nästa omgång.** Ange artikelnummer, revision och antal. Om ni flyttat ett hål eller ändrat väggtjockleken bedömer vi om ett nytt prov behövs.\n\n## Vad kostar 25, 100 eller 400 detaljer?\n\nAntal, materialåtgång, utskriftstid och efterarbete påverkar styckpriset. Be oss räkna på samma underlag för flera antal. Då kan ni jämföra en större beställning med mindre avrop.\n\nI ett av våra projekt har vi tillverkat [över 2 000 exemplar av samma detalj](/case/smaserieproduktion-3d-print/) i flera omgångar. Behöver ni först utveckla funktionen kan vi börja med [en prototyp](/prototypframtagning/).",
+    "example": {
+      "id": "listavslut",
+      "heading": "Listavslut till två olika profiler",
+      "body": "En fastighetsägare ville ha samma silvergrå metallicfinish på två olika profiler i ett nybygge. Vi anpassade passformen till respektive profil och tillverkade båda varianterna i PETG.\n\n[Se hela projektet med listavsluten](/case/listavslut-petg/).",
+      "photos": [
+        {
+          "photo": "listavslut-monterat",
+          "alt": "Monterat listavslut som följer profilens ytterkant",
+          "portrait": true
+        }
+      ]
+    }
   },
   "en": {
     "slug": "small-batch-production",
@@ -29,7 +41,19 @@
     "heading": "From a first sample to repeat batches",
     "description": "Trial a part and compare unit prices at different quantities. We 3D print small batches in Malmö and can adapt the next run to a revised design.",
     "intro": "Order a first run to cover immediate demand. For repeat orders, we can use the approved model or review changes before printing the next batch.",
-    "alt": "Rows of finished white 3D-printed stands",
-    "body": "## What needs to work before the first run?\n\nA lid may look right in CAD but be difficult to snap into place. For a part like this, start by testing a sample against the actual housing. Mark the critical dimensions, contact surfaces and visible faces that determine whether the part is acceptable.\n\n## How to order a repeat batch\n\n1. **Send the design.** A STEP or STL file and a drawing with critical dimensions give us a starting point. We also offer [CAD and mechanical design](/en/engineering/).\n2. **Check a sample.** Agree on material, finish and what to test. Once the part fits, we can use the approved design for the run.\n3. **Reorder by revision.** Tell us the part number, revision and quantity. If a hole has moved or a wall thickness has changed, we can review whether to print a new sample.\n\n## What changes between 25, 100 and 400 parts?\n\nMaterial usage, machine time, preparation and finishing all affect unit cost. Ask for the same part to be quoted at several quantities to compare a larger order with smaller releases.\n\nIn one project we have produced [over 2,000 units of the same part](/en/case/small-batch-3d-printing/) across several runs. If you are still developing the product, we can start with [a functional prototype](/en/prototyping/)."
+    "alt": "Rows of metallic silver-grey PETG end caps",
+    "body": "## What needs to work before the first run?\n\nA lid may look right in CAD but be difficult to snap into place. For a part like this, start by testing a sample against the actual housing. Mark the critical dimensions, contact surfaces and visible faces that determine whether the part is acceptable.\n\n## How to order a repeat batch\n\n1. **Send the design.** A STEP or STL file and a drawing with critical dimensions give us a starting point. We also offer [CAD and mechanical design](/en/engineering/).\n2. **Check a sample.** Agree on material, finish and what to test. Once the part fits, we can use the approved design for the run.\n3. **Reorder by revision.** Tell us the part number, revision and quantity. If a hole has moved or a wall thickness has changed, we can review whether to print a new sample.\n\n## What changes between 25, 100 and 400 parts?\n\nMaterial usage, machine time, preparation and finishing all affect unit cost. Ask for the same part to be quoted at several quantities to compare a larger order with smaller releases.\n\nIn one project we have produced [over 2,000 units of the same part](/en/case/small-batch-3d-printing/) across several runs. If you are still developing the product, we can start with [a functional prototype](/en/prototyping/).",
+    "example": {
+      "id": "end-caps",
+      "heading": "End caps for two profile shapes",
+      "body": "A property owner wanted the same metallic silver-grey finish on two different profiles in a new building. We adapted the fit for each profile and 3D printed both versions in PETG.\n\n[See both views of the end caps](/en/case/petg-end-caps/).",
+      "photos": [
+        {
+          "photo": "listavslut-monterat",
+          "alt": "Silver-grey end cap following the outer edge of the profile",
+          "portrait": true
+        }
+      ]
+    }
   }
 }

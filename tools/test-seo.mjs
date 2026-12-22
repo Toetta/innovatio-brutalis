@@ -25,6 +25,7 @@ const printPairs = [
   ["/print/printfarm/", "/en/print/3d-print-farm-sweden/"],
 ];
 const productionPair = ["/case/smaserieproduktion-3d-print/", "/en/case/small-batch-3d-printing/"];
+const endCapPair = ["/case/listavslut-petg/", "/en/case/petg-end-caps/"];
 const expectedRoutes = [
   "/", "/prototypframtagning/", "/mekatronik/", "/laser/", "/engineering/", "/scan/", "/print/", "/cnc/", "/coding/",
   "/automotive/", "/scooter-conversions/", "/fu-bookkeeping/", "/articles/", "/case/", "/shop/",
@@ -33,7 +34,7 @@ const expectedRoutes = [
   "/articles/prototypframtagning-i-malmo/", "/articles/reverse-engineering-reservdelar/",
   "/articles/3d-print-eller-cnc/", "/case/okrossbara-glasogon-prototypframtagning/",
   "/case/quattrini-insug-cad-3d-print/", "/case/moderna-museet-additiv-tillverkning/",
-  ...productionPair, ...printPairs.flat(),
+  ...productionPair, ...endCapPair, ...printPairs.flat(),
 ];
 const routeFile = (route) => `${route.slice(1)}index.html`;
 
@@ -123,7 +124,7 @@ test("Landing pages have unique titles/descriptions, one H1, canonical and socia
 
 test("Hreflang pairs are reciprocal with the Swedish URL as x-default", async () => {
   const pairs = [
-    ...printPairs, productionPair,
+    ...printPairs, productionPair, endCapPair,
     ["/", "/en/"], ["/prototypframtagning/", "/en/prototyping/"], ["/mekatronik/", "/en/mechatronics/"],
     ...["cnc", "laser", "print", "scan", "engineering", "coding", "automotive", "scooter-conversions", "fu-bookkeeping"].map((slug) => [`/${slug}/`, `/en/${slug}/`]),
   ];
@@ -464,6 +465,33 @@ test("Both production hubs expose real examples, order questions, the illustrate
     }
   }
   for (const route of expectedRoutes) assert.doesNotMatch(await read(routeFile(route)), /assets\/3d-print-farm\.jpeg/);
+});
+
+test("Workshop photos, end caps, SnapJack and vehicle work are available in both languages", async () => {
+  for (const [i, route] of ["/print/", "/en/print/"].entries()) {
+    const hub = await read(routeFile(route));
+    const caps = await read(routeFile(endCapPair[i]));
+    const vehicle = await read(routeFile(i ? "/en/automotive/" : "/automotive/"));
+    const details = await Promise.all(printPairs.map(pair => read(routeFile(pair[i]))));
+    const images = tags([hub, caps, vehicle, ...details].join("\n"), "img");
+    for (const name of ["listavslut-serie", "listavslut-monterat", "luftflodesmodell", "luftflodesmodell-detalj", "tunnvaggig-pp", "snapjack", "audi-a2-hogtalaradaptrar"]) {
+      assert.ok(images.some(img => img.src === "/assets/print/" + name + ".webp" && img.alt.length > 20), name);
+    }
+    assert.ok(hub.includes('href="' + endCapPair[i] + '"'));
+    assert.match(caps, /PETG/);
+    assert.match(caps, i ? /silver-grey/ : /silvergrå/);
+    assert.match(vehicle, /Audi A2 TDI/);
+    assert.match(details.join(" "), i ? /liquid reservoir/ : /vätskebehållare/);
+    assert.ok(details.some(html => tags(html, "a").some(tag => tag.href?.startsWith("https://www.instagram.com/getsnapjack"))));
+    for (const html of details) {
+      const example = schemasOf(html)[0].subjectOf;
+      if (!example) continue;
+      const body = html.split("<body>")[1];
+      assert.ok(body.includes('id="' + new URL(example.url).hash.slice(1) + '"'));
+      assert.ok(decode(body).includes(example.name));
+      for (const src of example.image) assert.ok(tags(body,"img").some(img => origin + img.src === src));
+    }
+  }
 });
 
 test("Laser click tracking uses the shared event handler once per event in both languages", async () => {

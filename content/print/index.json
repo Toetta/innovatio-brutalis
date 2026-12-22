@@ -28,14 +28,35 @@
     "intro": "Vi tillverkar fästen, kapslingar och andra plastdetaljer i återkommande serier. Skicka en färdig CAD-fil eller få hjälp att anpassa konstruktionen för 3D-print.",
     "alt": "En serie vita 3D-printade ställ i rader i verkstaden i Malmö",
     "body": "## Egen printfarm i Malmö\n\nVi utökar vår printfarm till **fem Bambu Lab-skrivare**. Med den nya maskinen blir det tre H2S och två X1 Carbon. Genom att köra flera skrivare parallellt kan vi dela upp en order i omgångar och tillverka olika varianter samtidigt.\n\n### Hur stor får detaljen vara?\n\n- **X1 Carbon** har en byggvolym på 256 × 256 × 256 mm för bland annat fästen och mindre kapslingar.\n- **H2S** har en byggvolym på 340 × 320 × 340 mm. Större fixturer och höljen kan ofta tillverkas i ett stycke.\n\nVi kontrollerar orientering, stöd och utrymme för infästning mot byggplattan innan vi bekräftar måtten.\n\n[Så planerar vi parallell produktion](/print/printfarm/)",
-    "materials": "## Material för 3D-utskrift\n\nVi använder FDM för att bygga upp detaljen lager för lager. Berätta hur den belastas och om den utsätts för värme, fukt eller solljus. Vi hjälper till med [materialval för tekniska plastdetaljer](/print/tekniska-plaster/).\n\n### Två exempel från verkstaden\n\n- [Skummad TPU](/print/tpu-skummad-tpu/) ger möjlighet att variera hur en detalj fjädrar. [Se våra provutskrifter](https://lnkd.in/p/dHxgf5sr).\n- I [provutskrifter med polypropen (PP)](https://lnkd.in/p/dADy7REa) har vi skrivit ut en tunn sektion på 0,2 mm och en större kopp med 0,75 mm vägg. Möjlig väggtjocklek beror på geometrin.\n\nVi kan kombinera en printad kapsling med en [laserskuren front i akryl](/laser/) eller [CNC-bearbetade detaljer](/cnc/).",
+    "materials": "## Material för 3D-utskrift\n\nVi använder FDM för att bygga upp detaljen lager för lager. Berätta hur den belastas och om den utsätts för värme, fukt eller solljus. Vi hjälper till med [materialval för tekniska plastdetaljer](/print/tekniska-plaster/).\n\n### Två exempel från verkstaden\n\n- [Skummad TPU](/print/tpu-skummad-tpu/) ger möjlighet att variera hur en detalj fjädrar. [Se våra provutskrifter](https://lnkd.in/p/dHxgf5sr).\n- I [provutskrifter med polypropen (PP)](https://lnkd.in/p/dADy7REa) har vi skrivit ut en tunn sektion på 0,2 mm och en större kopp med 0,75 mm vägg. Möjlig väggtjocklek beror på geometrin. [Se en tunnväggig vätskebehållare i PP](/print/tekniska-plaster/#pp).\n\nVi kan kombinera en printad kapsling med en [laserskuren front i akryl](/laser/) eller [CNC-bearbetade detaljer](/cnc/).",
     "projects": [
+      {
+        "id": "project-avslut",
+        "photo": "listavslut-serie",
+        "alt": "Silvergrå listavslut i PETG ordnade i rader",
+        "heading": "Två profiler, samma finish",
+        "body": "Vi tog fram silvergrå listavslut i PETG för ett nybygge. [Se serien och hur avslutet sitter på plats](/case/listavslut-petg/)."
+      },
+      {
+        "id": "project-snapjack",
+        "photo": "snapjack",
+        "alt": "Grön SnapJack-prototyp med synliga förstärkningsribbor och ledade infästningar",
+        "heading": "Funktionsprototyp för SnapJack",
+        "body": "På den monterade prototypen syns hur de printade delarna, lederna och anliggningsytorna samverkar. [Se hela SnapJack-prototypen](/print/alternativ-till-formsprutning/#snapjack)."
+      },
+      {
+        "id": "project-airflow",
+        "photo": "luftflodesmodell",
+        "alt": "Svart luftflödesmodell med en rund öppning och en lös insats",
+        "heading": "Luftflödesmodell för industrin",
+        "body": "Vi tillverkade en fysisk luftflödesmodell för ett industriellt utvecklingsprojekt. [Se modellens invändiga geometri](/print/legotillverkning/#luftflode)."
+      },
       {
         "id": "project-quattrini-inlet",
         "photo": "insug",
         "alt": "Svart insug med integrerade infästningar och separat packning",
         "heading": "Insug i kolfiberförstärkt polyamid",
-        "body": "Vi anpassade flödesvägen i ett Lambretta Quattrini M210-insug till förgasaren och tillverkade det i PAHT-CF. [Från CAD till provkörning](/case/quattrini-insug-cad-3d-print/)."
+        "body": "Vi anpassade flödesvägen i ett Lambretta Quattrini M210-insug till förgasaren och tillverkade det i PAHT-CF. [Från CAD till provkörning](/case/quattrini-insug-cad-3d-print/). Se även [högtalaradaptrar till Audi A2](/automotive/#audi-a2)."
       },
       {
         "id": "project-okrossbara-glasogon-barn",
@@ -89,14 +110,35 @@
     "intro": "Our 3D print farm in Malmö produces brackets, enclosures and other functional plastic parts in repeat batches. Send a STEP or STL file for a quote, or work with us to adapt your design for production.",
     "alt": "Rows of white 3D-printed stands from a production batch in Malmö",
     "body": "## Our 3D print farm in Malmö\n\nWe are expanding our print farm to **five Bambu Lab printers**. The new machine brings the total to three H2S and two X1 Carbon printers. Printers can work in parallel on a single order or produce different versions of a part at the same time.\n\n### Will your part fit?\n\n- **X1 Carbon** has a build volume of 256 × 256 × 256 mm for brackets, smaller housings and similar parts.\n- **H2S** has a build volume of 340 × 320 × 340 mm, allowing larger fixtures and enclosures to be printed in one piece.\n\nWe review orientation, supports and the space needed for bed adhesion before confirming whether your part will fit.\n\n[How we plan parallel production](/en/print/3d-print-farm-sweden/)",
-    "materials": "## Materials for 3D printing\n\nWe use FDM to build parts layer by layer. Tell us about mechanical loads, temperature, moisture and sunlight. We can help you [choose an engineering plastic](/en/print/engineering-plastics/).\n\n### Two workshop trials\n\n- [Foamed TPU](/en/print/tpu-foamed-tpu/) lets us vary how a part compresses and springs back. [Watch the print trials](https://lnkd.in/p/dHxgf5sr).\n- In [polypropylene (PP) trials](https://lnkd.in/p/dADy7REa) we printed a 0.2 mm thin section and a larger cup with a 0.75 mm wall. Achievable thickness depends on the geometry.\n\nWe can pair a printed enclosure with a [laser-cut acrylic front panel](/en/laser/) or [CNC-machined parts](/en/cnc/).",
+    "materials": "## Materials for 3D printing\n\nWe use FDM to build parts layer by layer. Tell us about mechanical loads, temperature, moisture and sunlight. We can help you [choose an engineering plastic](/en/print/engineering-plastics/).\n\n### Two workshop trials\n\n- [Foamed TPU](/en/print/tpu-foamed-tpu/) lets us vary how a part compresses and springs back. [Watch the print trials](https://lnkd.in/p/dHxgf5sr).\n- In [polypropylene (PP) trials](https://lnkd.in/p/dADy7REa) we printed a 0.2 mm thin section and a larger cup with a 0.75 mm wall. Achievable thickness depends on the geometry. [See a thin-walled PP liquid reservoir](/en/print/engineering-plastics/#pp).\n\nWe can pair a printed enclosure with a [laser-cut acrylic front panel](/en/laser/) or [CNC-machined parts](/en/cnc/).",
     "projects": [
+      {
+        "id": "project-avslut",
+        "photo": "listavslut-serie",
+        "alt": "Rows of metallic silver-grey PETG end caps",
+        "heading": "Two profiles, one finish",
+        "body": "We made metallic silver-grey PETG end caps for a property owner. [See the batch and the fitted cap](/en/case/petg-end-caps/)."
+      },
+      {
+        "id": "project-snapjack",
+        "photo": "snapjack",
+        "alt": "Green SnapJack prototype with visible reinforcing ribs and pivoting joints",
+        "heading": "SnapJack functional prototype",
+        "body": "The assembled prototype shows how the printed parts, pivots and contact surfaces fit together. [See the complete prototype](/en/print/alternative-to-injection-moulding/#snapjack)."
+      },
+      {
+        "id": "project-airflow",
+        "photo": "luftflodesmodell",
+        "alt": "Black airflow model with a circular opening and a separate insert",
+        "heading": "Industrial airflow model",
+        "body": "We produced a physical airflow model for an industrial development project. [See the internal geometry](/en/print/contract-manufacturing/#airflow)."
+      },
       {
         "id": "project-quattrini-inlet",
         "photo": "insug",
         "alt": "Black inlet with integrated fasteners and a separate gasket",
         "heading": "Carbon fibre nylon inlet",
-        "body": "We matched the flow path of a Lambretta Quattrini M210 inlet to the carburettor and printed it in PAHT-CF. [Read the project in Swedish](/case/quattrini-insug-cad-3d-print/)."
+        "body": "We matched the flow path of a Lambretta Quattrini M210 inlet to the carburettor and printed it in PAHT-CF. [Read the project in Swedish](/case/quattrini-insug-cad-3d-print/). See also [Audi A2 speaker adapters](/en/automotive/#audi-a2)."
       },
       {
         "id": "project-okrossbara-glasogon-barn",
