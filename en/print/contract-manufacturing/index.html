@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/logo-square-180x180.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#262425">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/style.css?v=quote1">
   <script defer src="/assets/consent.js"></script>
   <link rel="stylesheet" href="/assets/consent.css">
   <script type="application/ld+json">{
@@ -85,7 +85,7 @@
 <body>
   <div class="container">
     <div id="site-topbar"></div>
-    <script defer src="/assets/site.js"></script>
+    <script defer src="/assets/site.js?v=quote1"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
     <section class="print-intro">
       <div class="print-copy">
@@ -123,23 +123,40 @@
         <a href="/en/print/engineering-plastics/"><strong>Engineering plastics</strong><span>Choose a polymer based on load, temperature, exposure and fit.</span></a>
       </div>
     </nav>
-    <section class="print-quote" id="contact" data-card-id="contact" data-print-quote>
+    <section class="print-quote" id="contact" data-card-id="contact" data-print-inquiry data-language="en" data-subject="Quote request – Contract manufacturing">
       <div>
-        <p class="print-label">Request a quote</p>
-        <h2>Compare unit prices</h2>
-        <p>Tell us what matters for fit and when you need the parts. Attach a STEP or STL file, a sketch or a photo with measurements.</p>
-        <a href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>
-      </div>
-      <div>
-        <fieldset>
-          <legend>Quantities to quote</legend>
-          <label><input type="checkbox" checked value="25"> 25 pcs</label>
-          <label><input type="checkbox" checked value="100"> 100 pcs</label>
-          <label><input type="checkbox" checked value="400"> 400 pcs</label>
-          <label class="print-custom">Other quantity <input type="number" inputmode="numeric" min="1" step="1" placeholder="–"></label>
+        <p class="print-label">Innovatio Brutalis · Malmö</p>
+        <h2>Request a 3D printing quote</h2>
+        <p>Choose one quantity or compare several. We’ll reply with unit prices and a lead time.</p>
+        <fieldset data-quote-controls hidden>
+          <legend>Which quantities should we quote?</legend>
+          <div class="quote-options">
+            <label><input type="checkbox" autocomplete="off" value="25"> 25 pcs</label>
+            <label><input type="checkbox" autocomplete="off" value="100"> 100 pcs</label>
+            <label><input type="checkbox" autocomplete="off" value="400"> 400 pcs</label>
+            <label class="print-custom">Other quantity <input type="number" inputmode="numeric" min="1" step="1" autocomplete="off" aria-describedby="quote-count" placeholder="Qty"></label>
+          </div>
+          <output id="quote-count" aria-live="polite">No quantity selected</output>
         </fieldset>
-        <a class="btn print-primary" data-ga-event="quote_request" data-quote-template="mailto:m.arlemark@innovatio-brutalis.se?subject=Quote%20request%20%E2%80%93%20Contract%20manufacturing&amp;body=Hello%2C%20could%20you%20quote%20unit%20prices%20and%20lead%20times%20for%20the%20following%20part%3F%0D%0A%0D%0AQuantities%20to%20compare%20(pcs)%20%20__QTY__%0D%0APart%20number%2C%20revision%20and%20quantity%20per%20file%20%20%0D%0AApplication%2C%20loads%20and%20critical%20dimensions%20%20%0D%0AMaterial%20and%20colour%20preferences%20%20%0D%0ASample%20needed%20before%20production%3F%20%20%0D%0ADelivery%20date%20and%20location%20%20%0D%0APrevious%20order%2C%20if%20any%20%20%0D%0A%0D%0AAttachments%20(STEP%2C%20STL%2C%20drawing%2C%20sketch%20or%20photo)%20%20%0D%0A%0D%0ACompany%20and%20contact%20%20" href="mailto:m.arlemark@innovatio-brutalis.se?subject=Quote%20request%20%E2%80%93%20Contract%20manufacturing&amp;body=Hello%2C%20could%20you%20quote%20unit%20prices%20and%20lead%20times%20for%20the%20following%20part%3F%0D%0A%0D%0AQuantities%20to%20compare%20(pcs)%20%2025%2C%20100%2C%20400%0D%0APart%20number%2C%20revision%20and%20quantity%20per%20file%20%20%0D%0AApplication%2C%20loads%20and%20critical%20dimensions%20%20%0D%0AMaterial%20and%20colour%20preferences%20%20%0D%0ASample%20needed%20before%20production%3F%20%20%0D%0ADelivery%20date%20and%20location%20%20%0D%0APrevious%20order%2C%20if%20any%20%20%0D%0A%0D%0AAttachments%20(STEP%2C%20STL%2C%20drawing%2C%20sketch%20or%20photo)%20%20%0D%0A%0D%0ACompany%20and%20contact%20%20">Open quote email</a>
-        <small>You can edit the email and add files before sending.</small>
+      </div>
+      <form data-quote-controls hidden novalidate autocomplete="off" method="post">
+        <label>Your email<input type="email" autocomplete="email" required maxlength="254" placeholder="name@company.com"></label>
+        <label>What would you like to make?<textarea data-message required maxlength="2400" rows="5" placeholder="Describe the part, critical dimensions, material and delivery date. For a repeat order, include the file revision."></textarea></label>
+        <div data-verification></div>
+        <button class="btn print-primary" type="submit">Send quote request</button>
+        <p class="quote-feedback" tabindex="-1" role="status" aria-live="polite"></p>
+        <small>We use your email to reply. This form is protected by Cloudflare Turnstile. <a href="/integritet/#offert">Privacy (in Swedish)</a></small>
+      </form>
+      <div class="quote-alternative">
+        <p class="quote-files">Have a STEP file, STL, drawing or photo? Send attachments using your own email app.</p>
+        <a href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>
+        <details data-quote-controls hidden>
+          <summary>Use your email app or copy the text</summary>
+          <label>Your draft<textarea data-draft rows="7" readonly></textarea></label>
+          <button type="button" class="btn" data-copy>Copy text</button>
+          <a data-mail href="mailto:m.arlemark@innovatio-brutalis.se?subject=Quote%20request%20%E2%80%93%20Contract%20manufacturing">Open email app</a>
+          <small role="status" data-copy-status></small>
+        </details>
       </div>
     </section>
     <footer>

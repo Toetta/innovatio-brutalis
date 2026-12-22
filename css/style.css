@@ -1481,19 +1481,47 @@ footer{
   background:#272321; padding:clamp(20px,3vw,36px); border:1px solid #67503c; border-radius:var(--radius);
   margin:40px 0 16px; scroll-margin-top:calc(var(--ib-topbar-h,120px) + 32px); overflow-wrap:anywhere;
 }
-.print-quote fieldset {display:none; min-width:0; margin:0 0 18px; padding:0; border:0}
-.ib-has-js .print-quote fieldset {display:flex; flex-wrap:wrap; gap:9px}
-.print-quote legend {font-weight:650; padding:0; margin-bottom:12px}
-.print-quote label {
-  display:flex; align-items:center; gap:7px; padding:9px 11px; border:1px solid #71563e;
-  border-radius:7px; cursor:pointer; font-size:14px; min-height:44px;
+.print-quote [hidden] {display:none!important}
+.print-quote {row-gap:14px; align-items:start}
+@media (min-width:761px) {
+  .print-quote form {grid-column:2; grid-row:1 / span 2}
+  .print-quote .quote-alternative {grid-column:1; grid-row:2}
 }
-.print-quote label:has(:checked) {background:#362c23; border-color:var(--brass-light)}
-.print-quote .print-custom {padding:0 10px 0 0; border:0}
+.print-quote:has(form[hidden]) {grid-template-columns:1fr}
+.print-quote fieldset {min-width:0; margin:22px 0 0; padding:0; border:0}
+.print-quote legend,.print-quote form label {font-weight:650; padding:0}
+.print-quote .quote-options {display:flex; flex-wrap:wrap; gap:9px; margin:12px 0}
+.print-quote .quote-options label {
+  display:flex; align-items:center; gap:7px; padding:9px 11px; border:1px solid #867360;
+  border-radius:7px; cursor:pointer; font-size:15px; min-height:44px;
+}
+.print-quote .quote-options label:has(:checked) {background:#43301e; border-color:var(--brass-light)}
+.print-quote .quote-options .print-custom {padding:0 10px 0 0; border:0}
 .print-quote input {accent-color:#e2af77; margin:0}
-.print-quote input[type=checkbox] {width:16px; height:16px}
-.print-quote input[type=number] {font:inherit; font-size:16px; color:inherit; width:7em; background:#1b1816; border:1px solid #826441; border-radius:5px; padding:8px}
-.print-quote small {display:block; color:#c2b9ae; margin-top:10px}
+.print-quote input[type=checkbox] {width:17px; height:17px}
+.print-quote input:not([type=checkbox]),.print-quote textarea {
+  display:block; font:inherit; font-size:16px; font-weight:400; line-height:1.45; color:inherit;
+  width:100%; min-width:0; background:#1b1816; border:1px solid #867360; border-radius:6px; padding:10px 12px;
+}
+.print-quote input[type=number] {width:7em}
+.print-quote form {display:flex; flex-direction:column; gap:14px; min-width:0; align-self:start}
+.print-quote form :is(input,textarea),.print-quote details textarea {margin-top:7px}
+.print-quote textarea {resize:vertical}
+.print-quote ::placeholder {opacity:1; color:#b8aea6}
+.print-quote :is(button,input,textarea,summary):focus-visible {outline:2px solid #ffc67d; outline-offset:3px}
+.print-quote :is(button,summary) {cursor:pointer}
+.print-quote button:disabled {opacity:.76; cursor:default}
+.print-quote output,.print-quote summary {color:var(--brass-light); font-weight:600; font-size:15px}
+.print-quote output {display:block; min-height:24px}
+.print-quote .quote-files,.print-quote small {font-size:14px; color:#cfc6bf; margin:0 0 5px}
+.print-quote summary {padding:12px 0}
+.print-quote [data-copy] {margin:10px 12px 8px 0; font-size:14px; letter-spacing:0; text-transform:none; border-radius:7px}
+.print-quote small {display:block}
+.print-quote .quote-feedback {margin:0; color:#c1e8c1; font-weight:600}
+.print-quote .quote-error {color:#ffc19b}
+.print-quote [data-verification]:empty,.print-quote :is(.quote-feedback,small):empty {display:none}
+.print-quote [data-verification] {max-width:100%; overflow:auto}
+.print-quote :is(input,textarea,button) {scroll-margin-top:96px}
 @media(max-width:760px) {
   .print-intro,.home-production,.print-quote,.print-info,.print-links,.print-samples,.print-example {grid-template-columns:minmax(0,1fr)}
   .print-intro {margin-top:0; padding:20px; gap:20px}
@@ -1504,8 +1532,8 @@ footer{
   .print-samples img {max-height:300px}
   .home-production {gap:16px}
   .home-production img {height:160px}
-  .print-quote fieldset {gap:6px}
-  .print-quote label {padding:8px}
+  .print-quote .quote-options {gap:6px}
+  .print-quote .quote-options label {padding:8px}
   .print-links a {padding-block:15px}
   .print-farm {margin-top:22px}
   .print-intro.print-wide {padding:0; background:none; border:0}

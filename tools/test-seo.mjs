@@ -7,6 +7,7 @@ import { runInNewContext } from "node:vm";
 import { areaServed, origin, renderMarkdown, jsonLd, pageHtml, serviceBodyHtml } from "./seo-html.mjs";
 import { buildSeo, htmlFiles, root } from "./build-seo.mjs";
 import { onRequest } from "../functions/_middleware.js";
+import { onRequestOptions, onRequestPost } from "../functions/api/print-quote.js";
 
 const read = (file) => readFile(path.join(root, ...file.split("/")), "utf8");
 const decode = (value) => value.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
@@ -26,6 +27,7 @@ const printPairs = [
 ];
 const productionPair = ["/case/smaserieproduktion-3d-print/", "/en/case/small-batch-3d-printing/"];
 const endCapPair = ["/case/listavslut-petg/", "/en/case/petg-end-caps/"];
+const museumPair = ["/case/moderna-museet-additiv-tillverkning/", "/en/case/moderna-museet-3d-printed-sculptures/"];
 const expectedRoutes = [
   "/", "/prototypframtagning/", "/mekatronik/", "/laser/", "/engineering/", "/scan/", "/print/", "/cnc/", "/coding/",
   "/automotive/", "/scooter-conversions/", "/fu-bookkeeping/", "/articles/", "/case/", "/shop/",
@@ -33,7 +35,7 @@ const expectedRoutes = [
   "/en/coding/", "/en/automotive/", "/en/scooter-conversions/", "/en/fu-bookkeeping/",
   "/articles/prototypframtagning-i-malmo/", "/articles/reverse-engineering-reservdelar/",
   "/articles/3d-print-eller-cnc/", "/case/okrossbara-glasogon-prototypframtagning/",
-  "/case/quattrini-insug-cad-3d-print/", "/case/moderna-museet-additiv-tillverkning/",
+  "/case/quattrini-insug-cad-3d-print/", ...museumPair,
   ...productionPair, ...endCapPair, ...printPairs.flat(),
 ];
 const routeFile = (route) => `${route.slice(1)}index.html`;
@@ -124,7 +126,7 @@ test("Landing pages have unique titles/descriptions, one H1, canonical and socia
 
 test("Hreflang pairs are reciprocal with the Swedish URL as x-default", async () => {
   const pairs = [
-    ...printPairs, productionPair, endCapPair,
+    ...printPairs, productionPair, endCapPair, museumPair,
     ["/", "/en/"], ["/prototypframtagning/", "/en/prototyping/"], ["/mekatronik/", "/en/mechatronics/"],
     ...["cnc", "laser", "print", "scan", "engineering", "coding", "automotive", "scooter-conversions", "fu-bookkeeping"].map((slug) => [`/${slug}/`, `/en/${slug}/`]),
   ];
@@ -415,13 +417,18 @@ test("Only print pages offer batch quote buttons and preserve direct email conta
     const print = /^\/(?:en\/)?print\//.test(route);
     const anchor = route.startsWith("/en/") ? "#contact" : "#kontakt";
     const events = tags(html, "a").filter((link) => link["data-ga-event"] === "quote_request");
-    assert.equal(events.length, print ? 1 : 0, route);
+    assert.equal(events.length, 0, "Opening an email app must not count as a submission");
     if (print) {
-      const email = new URL(events[0].href);
+      assert.match(html, /data-print-inquiry/);
+      assert.doesNotMatch(html, /<input[^>]*\bchecked\b/i);
+      assert.equal(tags(html, "button").filter(btn => btn.type === "submit").length, 1);
+      assert.equal(tags(html,"input").filter(input => input.type === "email").length, 1);
+      assert.match(html, /<textarea data-message required/);
+      assert.match(html, /data-copy/);
+      const email = new URL(tags(html, "a").find(a => a.href?.includes("?subject=")).href);
       assert.equal(email.protocol, "mailto:");
       assert.equal(email.pathname, "m.arlemark@innovatio-brutalis.se");
-      assert.match(email.searchParams.get("body"), /25, 100, 400/);
-      assert.match(email.searchParams.get("body"), /revision/);
+      assert.equal(email.searchParams.has("body"), false);
       assert.match(email.searchParams.get("subject"), /Offertförfrågan|Quote request/);
       assert.ok(html.includes('href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>'));
       assert.ok(html.includes('class="btn print-primary" href="' + anchor + '"'));
@@ -434,7 +441,7 @@ test("Only print pages offer batch quote buttons and preserve direct email conta
       const isContact = url.protocol === "mailto:" || (url.origin === origin && ["#kontakt", "#contact"].includes(url.hash));
       if (isButton && isContact) {
         assert.ok(print && link.class === "btn print-primary", route);
-        assert.ok(link.href === anchor || link.href === events[0].href, route);
+        assert.equal(link.href, anchor, route);
       }
     }
     assert.doesNotMatch(html, /Skicka en projektförfrågan|Send a project inquiry/);
@@ -553,7 +560,12 @@ test("Case facts and new material offerings are backed by the supplied sources",
   assert.ok(tags(await read("case/index.html"), "img").some((image) => image.src === productionImage));
   assert.doesNotMatch(production, /Verkstadsbilden|processbild/);
   const museum = await read("case/moderna-museet-additiv-tillverkning/index.html");
-  assert.match(museum, /cirka 40/);
+  for (const url of museumPair) {
+    const page = await read(routeFile(url));
+    assert.match(page, /40 (skulpturer|sculptures)/);
+    assert.match(page, /moderna-museet-skulptur\.webp/);
+    assert.doesNotMatch(page, /cirka 40|around 40/i);
+  }
   assert.match(museum, /As Things Stand/);
   assert.ok(museum.includes("https://lnkd.in/p/dpaWkmS5"));
   const museumImage = "/assets/ogboh-emeka_As-things-stand.jpg";
@@ -609,7 +621,65 @@ test("Noindex headers preserve API/payment responses and maintenance behavior", 
 });
 
 test("JavaScript syntax is valid", () => {
-  for (const file of ["assets/site.js", "tools/build-seo.mjs", "tools/seo-html.mjs", "tools/print-seo.mjs", "functions/_middleware.js"]) {
+  for (const file of ["assets/site.js", "assets/print-quote.js", "functions/api/print-quote.js", "tools/build-seo.mjs", "tools/seo-html.mjs", "tools/print-seo.mjs", "functions/_middleware.js"]) {
     execFileSync(process.execPath, ["--check", path.join(root, ...file.split("/"))], { stdio: "pipe" });
   }
+});
+
+test("Only validated enquiries from the site can reach the fixed workshop address", async (t) => {
+  const mockEnv = { EMAIL_PROVIDER: "resend", TURNSTILE_SECRET: "test", RESEND_API_KEY: "test" };
+  const inquiry = {
+    quantities: [100, 25, 100, 74], page: "/en/print/small-batch-production/",
+    email: "customer@example.org", message: "Twelve test fixtures", token: "mock",
+    requestId: "11111111-2222-4333-8444-333333333333",
+  };
+  const context = (fields = {}, env = {}, from = origin, method = "POST") => ({
+    env: { ...mockEnv, ...env },
+    request: new Request("https://innovatio-brutalis.pages.dev/api/print-quote", {
+      method, headers: { origin: from, "content-type": "application/json" },
+      body: method === "POST" ? JSON.stringify({ ...inquiry, ...fields }) : null,
+    }),
+  });
+  const calls = [];
+  let action = "print_quote", hostname = new URL(origin).hostname, delivered = true;
+  t.mock.method(globalThis, "fetch", async (url, opts) => {
+    if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+      return Response.json({ success: true, action, hostname });
+    }
+    assert.equal(url, "https://api.resend.com/emails");
+    calls.push({ payload: JSON.parse(opts.body), key: opts.headers["Idempotency-Key"] });
+    return new Response("{}", { status: delivered ? 200 : 503 });
+  });
+  const preflight = onRequestOptions(context({}, {}, origin, "OPTIONS"));
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers.get("access-control-allow-origin"), origin);
+  assert.equal((await onRequestPost(context({}, {}, "https://example.org"))).status, 403);
+  for (const fields of [{ quantities: [] }, { quantities: [0] }, { quantities: [0.5] }, { quantities: ["25"] },
+    { email: "x@t.io\nbcc:hello@example.org" }, { message: " " }, { page: "/shop/" }, { token: "" }]) {
+    assert.equal((await onRequestPost(context(fields))).status, 400);
+  }
+  action = "login";
+  assert.equal((await onRequestPost(context())).status, 403);
+  action = "print_quote";
+  hostname = "example.org";
+  assert.equal((await onRequestPost(context())).status, 403);
+  hostname = new URL(origin).hostname;
+  assert.equal((await onRequestPost(context({}, { EMAIL_PROVIDER: "disabled" }))).status, 503);
+  assert.equal((await onRequestPost(context({}, { DEV_MODE: true, TURNSTILE_SECRET: "" }))).status, 403);
+  assert.equal(calls.length, 0);
+  delivered = false;
+  assert.equal((await onRequestPost(context())).status, 502);
+  delivered = true;
+  const response = await onRequestPost(context({ to: "other@example.org" }));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("access-control-allow-origin"), origin);
+  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].key, calls[1].key);
+  assert.ok(calls[1].key.includes(inquiry.requestId));
+  const { payload } = calls[1];
+  assert.deepEqual(payload.to, ["m.arlemark@innovatio-brutalis.se"]);
+  assert.equal(payload.reply_to, inquiry.email);
+  assert.ok(payload.text.includes("25, 74, 100"));
+  assert.ok(payload.text.includes(inquiry.message));
 });

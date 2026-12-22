@@ -37,7 +37,7 @@ Sitemap `lastmod` uses Git history of each page and its content sources rather t
 Dates are omitted for uncommitted changes instead of publishing a stale timestamp; committing and rebuilding
 supplies their actual Git date. Identical generated files are not rewritten.
 
-Only the 3D printing pages include a batch quote button. The visitor can compare 25, 100, 400 or a custom quantity and edit a draft in their own email app. A selectable address and an editable email link also work without scripts. The consent-dependent `quote_request` event measures opening the email link. Only received email confirms an enquiry. Other pages retain plain contact details.
+The 3D printing form starts with no quantity selected. Visitors can choose one or more quantities or enter a custom number. On explicit submission the form uses Cloudflare Turnstile and the existing Resend integration on the Pages backend. The only recipient is the workshop. Personal details and message content are omitted from analytics. Visitors can also copy the draft or use their own email app for attachments. The address remains visible without JavaScript.
 
 The company uses Schema.org `ProfessionalService` (a valid LocalBusiness/Organization subtype),
 with the existing Person entity and precise service area. Phone numbers, VAT IDs, company LinkedIn links
@@ -49,7 +49,7 @@ The existing GA4 configuration is unchanged. Delegated click tracking in [assets
 works after normal and persistent-player navigation:
 
 - `contact_click`, `email_click`
-- `quote_request` (legacy explicit project-CTA support; public inquiry buttons are no longer rendered)
+- `quote_request` (the print form emits this event once after the mail service accepts the request)
 - `service_cta_click`, `prototype_page_cta`
 - `case_click`, `file_download`
 - `laser_page_cta` (contact clicks on either laser page)
