@@ -164,13 +164,16 @@
     let enUrl = pathname.startsWith("/assets/")
       ? `${pathname}?lang=en`
       : (path.startsWith("/en/") ? path : "/en" + path);
-    const translatedPairs = [
-      ["/prototypframtagning/", "/en/prototyping/"],
-      ["/mekatronik/", "/en/mechatronics/"],
-    ];
-    const translatedPair = translatedPairs.find((pair) => pair.includes(path));
-    if (translatedPair) {
-      [svUrl, enUrl] = translatedPair;
+    // Use the canonical translation pair from the current page, including after PJAX.
+    const alternatePath = (lang) => {
+      const href = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`)?.getAttribute("href");
+      return href ? new URL(href, window.location.href).pathname : "";
+    };
+    const svPage = alternatePath("sv-se");
+    const enPage = alternatePath("en");
+    if (svPage && enPage) {
+      svUrl = svPage;
+      enUrl = enPage;
     }
 
     // Some sections are shared between languages and don't exist under /en/.
@@ -178,7 +181,7 @@
     try {
       const pathLower = lower(path);
       const shouldUseQueryLang = pathLower.startsWith("/shop/") || pathLower.startsWith("/articles/") || pathLower.startsWith("/case/");
-      if (shouldUseQueryLang) {
+      if (shouldUseQueryLang && !(svPage && enPage)) {
         const withLang = (lang) => {
           const next = new URLSearchParams(window.location.search);
           next.set("lang", lang);
@@ -661,6 +664,33 @@
   wireFixedUiAutoMeasure();
   wireSpotifyAutoRemount();
 
+  // Delegation keeps the editable quote link working after internal navigation.
+  // All fields stay in the browser until the visitor sends their own email.
+  document.documentElement.classList.add("ib-has-js");
+  const updateQuote = (box) => {
+    const link = box.querySelector("a[data-quote-template]");
+    const quantities = Array.from(box.querySelectorAll("input:checked"), (item) => item.value);
+    const other = box.querySelector('input[type="number"]');
+    if (other.value && other.validity.valid) quantities.push(String(other.valueAsNumber));
+    const list = [...new Set(quantities)].join(", ") || "___";
+    link.setAttribute("href", link.dataset.quoteTemplate.replace("__QTY__", encodeURIComponent(list)));
+  };
+  document.addEventListener("input", (event) => {
+    const box = event.target.closest?.("[data-print-quote]");
+    if (box) updateQuote(box);
+  });
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest?.("a[data-quote-template]");
+    if (!link) return;
+    const box = link.closest("[data-print-quote]");
+    if (!box.querySelector('input[type="number"]').reportValidity()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    updateQuote(box);
+  }, { capture: true });
+
   // --- Analytics (GA4 via gtag) ---
   const gaEvent = (name, params = {}) => {
     try {
@@ -698,7 +728,7 @@
       if (["/cnc/", "/en/cnc/"].includes(url.pathname)) events.add("laser_to_cnc_click");
       if (["/print/", "/en/print/"].includes(url.pathname)) events.add("laser_to_print_click");
     }
-    if (url.origin === window.location.origin && /^\/case\/[^/]+\/$/.test(url.pathname)) events.add("case_click");
+    if (url.origin === window.location.origin && /^\/(?:en\/)?case\/[^/]+\/$/.test(url.pathname)) events.add("case_click");
     if (link.hasAttribute("download") || /\.(?:pdf|step|stp|stl|zip)$/i.test(url.pathname)) events.add("file_download");
     const explicit = link.dataset.gaEvent;
     if (["quote_request", "service_cta_click", "prototype_page_cta"].includes(explicit)) events.add(explicit);

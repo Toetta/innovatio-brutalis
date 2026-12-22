@@ -6,8 +6,8 @@
   <link rel="stylesheet" href="/assets/consent.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Product development &amp; prototyping in Malmö, Sweden | Innovatio Brutalis</title>
-  <meta name="description" content="Product development, prototyping and mechatronics in Malmö, Skåne and southern Sweden. From ideas and system architecture to physical and connected prototypes.">
+  <title>Product development &amp; 3D printing in Malmö | Innovatio Brutalis</title>
+  <meta name="description" content="From CAD and functional prototypes to small-batch 3D printing. Our Malmö workshop supports businesses in Skåne, southern Sweden and across Sweden.">
 
   <link rel="canonical" href="https://www.innovatio-brutalis.se/en/">
   <link rel="alternate" href="https://www.innovatio-brutalis.se/" hreflang="sv-se">
@@ -18,8 +18,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Innovatio Brutalis">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Product development &amp; prototyping in Malmö, Sweden | Innovatio Brutalis">
-  <meta property="og:description" content="From an idea and system architecture to a working physical and connected prototype. CAD, mechatronics, engineering and low-volume production in Malmö.">
+  <meta property="og:title" content="Product development &amp; 3D printing in Malmö | Innovatio Brutalis">
+  <meta property="og:description" content="From CAD and functional prototypes to small-batch 3D printing. Our Malmö workshop supports businesses in Skåne, southern Sweden and across Sweden.">
   <meta property="og:url" content="https://www.innovatio-brutalis.se/en/">
   <meta property="og:image" content="https://www.innovatio-brutalis.se/assets/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -29,8 +29,8 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Product development &amp; prototyping in Malmö, Sweden | Innovatio Brutalis">
-  <meta name="twitter:description" content="Product development, mechatronics and connected prototypes. Based in Malmö, serving Skåne, southern Sweden and Sweden.">
+  <meta name="twitter:title" content="Product development &amp; 3D printing in Malmö | Innovatio Brutalis">
+  <meta name="twitter:description" content="From CAD and functional prototypes to small-batch 3D printing. Our Malmö workshop supports businesses in Skåne, southern Sweden and across Sweden.">
   <meta name="twitter:image" content="https://www.innovatio-brutalis.se/assets/og-image.jpg">
   <meta name="twitter:image:alt" content="Innovatio Brutalis — preview image">
   <meta name="ib-topbar-cta-label" content="Contact">
@@ -69,7 +69,19 @@
           {"@type": "Place", "name": "Southern Sweden"},
           {"@type": "Country", "name": "Sweden", "identifier": "SE"}
         ],
-        "description": "Malmö-based development partner for product development, prototyping, mechatronics, industrial design, engineering and low-volume production. CAD, mechanics, 3D printing, CO₂ laser cutting, CNC and reverse engineering combine with ESP32/Arduino, sensors, actuators, displays, RFID/NFC, BLE, Wi-Fi and app communication — from ideas and system architecture to working physical and connected prototypes."
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Engineering and manufacturing in Malmö",
+          "itemListElement": [
+            {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://www.innovatio-brutalis.se/en/print/#service","name":"Small-batch 3D printing","url":"https://www.innovatio-brutalis.se/en/print/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"Product development and prototyping","url":"https://www.innovatio-brutalis.se/en/prototyping/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"3D scanning and reverse engineering","url":"https://www.innovatio-brutalis.se/en/scan/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"CO₂ laser cutting and engraving","url":"https://www.innovatio-brutalis.se/en/laser/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"CNC machining","url":"https://www.innovatio-brutalis.se/en/cnc/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"Mechatronic prototypes","url":"https://www.innovatio-brutalis.se/en/mechatronics/"}}
+          ]
+        },
+        "description": "Innovatio Brutalis develops products and manufactures small batches of 3D-printed plastic parts in Malmö, Sweden. The workshop combines CAD, reverse engineering, CNC machining, CO₂ laser cutting and mechatronics. We also build connected prototypes with ESP32/Arduino, RFID/NFC, BLE and Wi-Fi."
       }
     ]
   }
@@ -83,20 +95,28 @@
     <script defer src="/assets/site.js"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
 
-    <section class="hero">
+    <section class="hero home-intro">
       <div class="brand-hero"><picture>
           <source srcset="../assets/logo.webp" type="image/webp">
           <img src="../assets/logo.png" alt="Innovatio Brutalis logo">
         </picture></div>
       <h1>Product development &amp; prototyping in Malmö, Sweden</h1>
-      <p class="tagline">Innovatio Brutalis helps businesses in Malmö, Skåne and southern Sweden move from needs, concepts and system architecture to CAD, mechatronics, functional physical and connected prototypes, verification and low-volume production.</p>
+      <p class="tagline">We design and build functional prototypes. If you already have a CAD file, our Malmö workshop can take it straight into small-batch 3D printing.</p>
       <div class="cta-row">
         <a class="btn" href="/en/prototyping/">From idea to working prototype</a>
+        <a class="btn print-primary" href="/en/print/">Small-batch 3D printing</a>
       </div>
 
-      <div class="spotify-hero" aria-label="Spotify">
-        <button id="spotifyPlayBtn" class="btn small" type="button">▶ Play track</button>
-        <div id="spotifyStatus" class="spotify-status" style="margin-top:8px;opacity:.8"></div>
+    </section>
+
+    <section class="home-production">
+      <img src="/assets/print/serie-560.webp" width="560" height="665" alt="Rows of white 3D-printed stands" decoding="async">
+      <div>
+        <p class="print-label">Made in our Malmö workshop</p>
+        <h2>Over 2,000 units of one part</h2>
+        <p>We made and delivered this part in several batches to one customer. With 3D printing you can reorder when you need more parts and update the design between runs.</p>
+        <a href="/en/case/small-batch-3d-printing/">Explore the project <span aria-hidden="true">→</span></a>
+        <a href="/en/print/#contact">Compare unit prices <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -130,7 +150,7 @@
       <li><a href="/en/mechatronics/">Embedded &amp; connected products</a></li>
       <li><a href="cnc/">CNC machining</a></li>
       <li><a href="/en/laser/">CO₂ laser cutting: panels, transparent acrylic and fixtures</a></li>
-      <li><a href="print/">3D printing (engineering polymers + PVC/Vinyl 303)</a></li>
+      <li><a href="/en/print/">3D printing for businesses and small batches</a></li>
       <li><a href="scan/">3D scanning & reverse engineering</a></li>
       <li><a href="engineering/">Engineering & Analysis</a></li>
       <li><a href="automotive/">Automotive & Special Vehicles</a></li>
@@ -168,6 +188,10 @@
       <li>Measurement verification & documentation when needed</li>
       <li>Fast iteration with clear decision points</li>
     </ul>
+    <div class="spotify-hero" aria-label="Spotify">
+      <button id="spotifyPlayBtn" class="btn small" type="button">▶ Play track</button>
+      <div id="spotifyStatus" class="spotify-status" style="margin-top:8px;opacity:.8"></div>
+    </div>
   </aside>
 </section>
 

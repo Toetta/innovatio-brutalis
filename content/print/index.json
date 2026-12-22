@@ -1,0 +1,144 @@
+{
+  "photo": "serie",
+  "links": [
+    "small-batch",
+    "contract",
+    "fixtures",
+    "moulding",
+    "polymers",
+    "tpu",
+    "farm"
+  ],
+  "services": [
+    "3D printing",
+    "FDM 3D printing",
+    "Low-volume production",
+    "Contract manufacturing",
+    "Functional prototyping",
+    "Engineering polymers",
+    "Foamed TPU",
+    "Polypropylene (PP)"
+  ],
+  "sv": {
+    "slug": "",
+    "label": "3D-print i småserier",
+    "title": "3D-print i Malmö – småserier för företag",
+    "heading": "3D-print för företag i Malmö",
+    "description": "Beställ 3D-printade plastdetaljer i småserier från Malmö. Vi hjälper till med CAD, materialval och återkommande produktion. Skicka STEP eller STL för offert.",
+    "intro": "Vi tillverkar fästen, kapslingar och andra plastdetaljer i återkommande serier. Skicka en färdig CAD-fil eller få hjälp att anpassa konstruktionen för 3D-print.",
+    "alt": "En serie vita 3D-printade ställ i rader i verkstaden i Malmö",
+    "body": "## Egen printfarm i Malmö\n\nVi utökar vår printfarm till **fem Bambu Lab-skrivare**. Med den nya maskinen blir det tre H2S och två X1 Carbon. Genom att köra flera skrivare parallellt kan vi dela upp en order i omgångar och tillverka olika varianter samtidigt.\n\n### Hur stor får detaljen vara?\n\n- **X1 Carbon** har en byggvolym på 256 × 256 × 256 mm för bland annat fästen och mindre kapslingar.\n- **H2S** har en byggvolym på 340 × 320 × 340 mm. Större fixturer och höljen kan ofta tillverkas i ett stycke.\n\nVi kontrollerar orientering, stöd och utrymme för infästning mot byggplattan innan vi bekräftar måtten.\n\n[Så planerar vi parallell produktion](/print/printfarm/)",
+    "materials": "## Material för 3D-utskrift\n\nVi använder FDM för att bygga upp detaljen lager för lager. Berätta hur den belastas och om den utsätts för värme, fukt eller solljus. Vi hjälper till med [materialval för tekniska plastdetaljer](/print/tekniska-plaster/).\n\n### Två exempel från verkstaden\n\n- [Skummad TPU](/print/tpu-skummad-tpu/) ger möjlighet att variera hur en detalj fjädrar. [Se våra provutskrifter](https://lnkd.in/p/dHxgf5sr).\n- I [provutskrifter med polypropen (PP)](https://lnkd.in/p/dADy7REa) har vi skrivit ut en tunn sektion på 0,2 mm och en större kopp med 0,75 mm vägg. Möjlig väggtjocklek beror på geometrin.\n\nVi kan kombinera en printad kapsling med en [laserskuren front i akryl](/laser/) eller [CNC-bearbetade detaljer](/cnc/).",
+    "projects": [
+      {
+        "id": "project-quattrini-inlet",
+        "photo": "insug",
+        "alt": "Svart insug med integrerade infästningar och separat packning",
+        "heading": "Insug i kolfiberförstärkt polyamid",
+        "body": "Vi anpassade flödesvägen i ett Lambretta Quattrini M210-insug till förgasaren och tillverkade det i PAHT-CF. [Från CAD till provkörning](/case/quattrini-insug-cad-3d-print/)."
+      },
+      {
+        "id": "project-okrossbara-glasogon-barn",
+        "photo": "glasogon",
+        "alt": "En hand böjer en grön glasögonbåge i TPU",
+        "heading": "Flexibla glasögonbågar",
+        "body": "Vi utgick från befintliga glas och provade oss fram till en böjlig båge i TPU. [Så utvecklades glasögonen](/case/okrossbara-glasogon-prototypframtagning/)."
+      },
+      {
+        "id": "project-museum",
+        "photo": "museum",
+        "alt": "Emeka Ogbohs installation As Things Stand på Moderna Museet Malmö",
+        "heading": "Cirka 40 skulpturfigurer",
+        "body": "Vi tillverkade figurerna till Emeka Ogbohs installation *As Things Stand*. [Se uppdraget för Moderna Museet Malmö](/case/moderna-museet-additiv-tillverkning/)."
+      }
+    ],
+    "inlet": "Vi utgick från en Mikuni TM(X) 27 mm med originalgummi och formade kanalen efter det icke-cirkulära utloppet. Den parametriska CAD-modellen kan anpassas för andra förgasare.\n\nVi placerade M8-låsmuttrarna i integrerade fickor, anpassade utskriftsriktningen efter tätningsytorna och tempererade detaljen efter utskrift. Insuget har provkörts i cirka 3 500 km.",
+    "faq": [
+      {
+        "question": "Kan vi få hjälp utan en CAD-fil?",
+        "answer": "Ja. Skicka foton från flera håll, gärna med en linjal i bild, och ange vilka mått som är avgörande. Har ni en fysisk förlaga kan vi bedöma om den ska mätas upp eller 3D-skannas innan vi ritar den i CAD."
+      },
+      {
+        "question": "Kan vi beställa en provdetalj före serien?",
+        "answer": "Ja. Berätta hur ni tänker prova detaljen. För en ändplugg kan ni till exempel skicka en bit av profilen den ska passa i. Då går det att bedöma både hur hårt pluggen sitter och hur lätt den är att montera."
+      },
+      {
+        "question": "Kan en stor detalj skrivas ut i ett stycke?",
+        "answer": "Vår största byggvolym är 340 × 320 × 340 mm. Vi kontrollerar hur modellen kan vinklas och var den behöver stöd. Om den måste delas vill vi veta var en skarv får synas och hur den belastas. Krävs en obruten yta kan en annan tillverkningsmetod passa bättre."
+      },
+      {
+        "question": "Hur beställer vi igen om en av filerna har ändrats?",
+        "answer": "Ange den tidigare beställningen, antal per artikel och vilka filer som har ändrats. Märk de nya filerna med revision eller datum. Tala också om vilka delar som ska ha samma material och färg som förra gången."
+      },
+      {
+        "question": "Kan vi få en viss färg eller ytfinish?",
+        "answer": "Skicka en färgreferens, till exempel en RAL-kod, och markera vilka ytor som syns efter montering. Vi undersöker vilka material som finns i närliggande kulörer. När färg eller glans är avgörande är det bäst att godkänna ett fysiskt prov."
+      },
+      {
+        "question": "Vad behöver ni för att ge pris och leveranstid?",
+        "answer": "Skicka en modell eller måttsatt skiss, antal per variant, önskad leveransort och datum. Beskriv också användningen och eventuella toleranser. Vi kan då bedöma materialåtgång, utskriftstid och efterarbete för de antal ni vill jämföra."
+      }
+    ]
+  },
+  "en": {
+    "slug": "",
+    "label": "Small-batch 3D printing",
+    "title": "Small-Batch 3D Printing in Malmö, Sweden",
+    "heading": "3D printing for businesses in Malmö, Sweden",
+    "description": "Order small batches of functional plastic parts from our 3D print farm in Malmö, Sweden. Get help with CAD and material selection or send a STEP or STL file.",
+    "intro": "Our 3D print farm in Malmö produces brackets, enclosures and other functional plastic parts in repeat batches. Send a STEP or STL file for a quote, or work with us to adapt your design for production.",
+    "alt": "Rows of white 3D-printed stands from a production batch in Malmö",
+    "body": "## Our 3D print farm in Malmö\n\nWe are expanding our print farm to **five Bambu Lab printers**. The new machine brings the total to three H2S and two X1 Carbon printers. Printers can work in parallel on a single order or produce different versions of a part at the same time.\n\n### Will your part fit?\n\n- **X1 Carbon** has a build volume of 256 × 256 × 256 mm for brackets, smaller housings and similar parts.\n- **H2S** has a build volume of 340 × 320 × 340 mm, allowing larger fixtures and enclosures to be printed in one piece.\n\nWe review orientation, supports and the space needed for bed adhesion before confirming whether your part will fit.\n\n[How we plan parallel production](/en/print/3d-print-farm-sweden/)",
+    "materials": "## Materials for 3D printing\n\nWe use FDM to build parts layer by layer. Tell us about mechanical loads, temperature, moisture and sunlight. We can help you [choose an engineering plastic](/en/print/engineering-plastics/).\n\n### Two workshop trials\n\n- [Foamed TPU](/en/print/tpu-foamed-tpu/) lets us vary how a part compresses and springs back. [Watch the print trials](https://lnkd.in/p/dHxgf5sr).\n- In [polypropylene (PP) trials](https://lnkd.in/p/dADy7REa) we printed a 0.2 mm thin section and a larger cup with a 0.75 mm wall. Achievable thickness depends on the geometry.\n\nWe can pair a printed enclosure with a [laser-cut acrylic front panel](/en/laser/) or [CNC-machined parts](/en/cnc/).",
+    "projects": [
+      {
+        "id": "project-quattrini-inlet",
+        "photo": "insug",
+        "alt": "Black inlet with integrated fasteners and a separate gasket",
+        "heading": "Carbon fibre nylon inlet",
+        "body": "We matched the flow path of a Lambretta Quattrini M210 inlet to the carburettor and printed it in PAHT-CF. [Read the project in Swedish](/case/quattrini-insug-cad-3d-print/)."
+      },
+      {
+        "id": "project-okrossbara-glasogon-barn",
+        "photo": "glasogon",
+        "alt": "A hand flexes green TPU spectacle frames",
+        "heading": "Flexible spectacle frames",
+        "body": "We designed around the existing lenses and tested flexible TPU frames for a child. [Read the project in Swedish](/case/okrossbara-glasogon-prototypframtagning/)."
+      },
+      {
+        "id": "project-museum",
+        "photo": "museum",
+        "alt": "Emeka Ogboh’s installation As Things Stand at Moderna Museet Malmö",
+        "heading": "Around 40 sculptural figures",
+        "body": "We produced the figures for Emeka Ogboh’s installation *As Things Stand* at Moderna Museet Malmö. [Read the project in Swedish](/case/moderna-museet-additiv-tillverkning/)."
+      }
+    ],
+    "inlet": "We designed the internal channel around the non-circular outlet of a 27 mm Mikuni TM(X) and its original rubber coupling. The parametric CAD model can be adapted to other carburettors.\n\nWe designed recesses for M8 locknuts, chose the print orientation to preserve the sealing surfaces and annealed the part after printing. The inlet has covered approximately 3,500 km in road testing.",
+    "faq": [
+      {
+        "question": "Can we get started without a CAD file?",
+        "answer": "Yes. Send photos from several angles, ideally with a ruler in view, and identify the critical dimensions. If you have a physical sample, we can assess whether to measure or 3D scan it before rebuilding the part in CAD."
+      },
+      {
+        "question": "Can we test one part before ordering a batch?",
+        "answer": "Yes. Tell us how you plan to test it. For a push-fit end cap, for example, you could supply a short section of the profile it fits into. That lets you check how easily the cap goes in and how well it stays in place."
+      },
+      {
+        "question": "Can you print a large part in one piece?",
+        "answer": "Our largest build volume is 340 × 320 × 340 mm. We check the orientation of the model and the space needed for supports. If a split is necessary, tell us where a joint can be visible and what loads it will carry. A continuous surface may call for another process."
+      },
+      {
+        "question": "How do we reorder if only one file has changed?",
+        "answer": "Reference the previous order and list the quantity for each part number. Identify the changed files with a date or revision. Let us know which parts should use the same material and colour as before."
+      },
+      {
+        "question": "Can you match a particular colour or finish?",
+        "answer": "Send a colour reference such as a RAL code and mark the surfaces that will be visible after assembly. We check which materials are available in similar shades. When colour or gloss is critical, we recommend approving a physical sample."
+      },
+      {
+        "question": "What do you need to estimate cost and lead time?",
+        "answer": "Send a model or dimensioned sketch, quantities for each variant, delivery location and target date. Include the intended use and any tolerances so we can assess material use, print time and finishing for the quantities you want to compare."
+      }
+    ]
+  }
+}

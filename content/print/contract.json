@@ -1,0 +1,35 @@
+{
+  "photo": "montage",
+  "links": [
+    "small-batch",
+    "farm",
+    "polymers"
+  ],
+  "services": [
+    "Contract manufacturing of plastic parts",
+    "Subcontract FDM printing",
+    "On-demand production"
+  ],
+  "sv": {
+    "slug": "legotillverkning",
+    "label": "Legotillverkning av plastdetaljer",
+    "summary": "Lägg ut en artikel, en serie eller en del av er produktion.",
+    "title": "Legotillverkning av plastdetaljer i Malmö",
+    "heading": "Legotillverkning av plastdetaljer",
+    "description": "Underleverantör i Malmö för 3D-printade plastkomponenter, fästen och kapslingar. Vi tillverkar efter ert underlag och kan hjälpa till vid kapacitetsbrist.",
+    "intro": "Behöver ni hjälp med återkommande avrop eller en tillfällig produktionstopp? Vi tar uppdrag som underleverantör åt industriföretag, konstruktionsbyråer och andra printleverantörer.",
+    "alt": "Svart instrumenthållare med monterad digital mätare",
+    "body": "## Tillverkning efter ert underlag\n\nVid kontraktstillverkning utgår vi från er godkända fil och de krav ni ställer på detaljen. En ritning med toleranser, materialbeteckning och önskad ytfinish gör det lättare att lämna en jämförbar offert. Har ni ett referensexemplar kan det visa hur detaljen ska passa och kännas.\n\n## Extra kapacitet när den egna verkstaden är full\n\nHar ni redan tillverkat detaljen? Beskriv vilken sida som ska ligga mot byggplattan och vilka ytor som ska vara fria från stöd. Om maskiner eller material skiljer sig åt kan vi börja med en mindre provomgång innan resten av ordern fördelas.\n\n## Flera artiklar i samma order\n\nSkicka gärna en rad per artikel med revisionsnummer, antal och önskat leveransdatum. Ange om delarna ska packas var för sig eller som en sats. Skriv också om ett visst mått behöver kontrolleras eller dokumenteras, så att det kan ingå i offerten.\n\nOm ni saknar en digital modell kan vi bedöma en befintlig detalj för [3D-scanning och CAD-rekonstruktion](/scan/)."
+  },
+  "en": {
+    "slug": "contract-manufacturing",
+    "label": "Contract manufacturing",
+    "summary": "Subcontract plastic components or cover a production peak.",
+    "title": "Contract manufacturing of plastic parts in Sweden",
+    "heading": "Subcontract 3D printing for plastic parts",
+    "description": "Outsource production of plastic brackets, housings and other components to our Malmö workshop. We work from your drawings and can cover overflow orders.",
+    "intro": "We support manufacturers, design consultancies and other print providers with recurring orders and extra capacity when their own machines are busy.",
+    "alt": "Black instrument housing with a fitted digital gauge",
+    "body": "## Production to your specification\n\nWe work from the approved design and your requirements for the finished part. A drawing with tolerances, material grade and finish makes it easier to compare quotes. A reference sample can help define fit and feel.\n\n## Overflow capacity for an existing part\n\nIf you already make the part, tell us which face sits on the build plate and where support marks would be unacceptable. When machines or materials differ, a trial run can reveal discrepancies before we split the full order across several printers.\n\n## Ordering multiple part numbers\n\nList each part number, revision, quantity and required delivery date. Let us know whether to pack items individually or as sets. Specify any dimensions that need inspection or documentation so we can include that work in the quotation.\n\nIf you only have a physical part, we can assess it for [3D scanning and CAD reconstruction](/en/scan/)."
+  }
+}

@@ -1,6 +1,6 @@
 # Innovatio Brutalis
 
-> A Malmö-based development partner in Sweden, from ideas and system architecture to working physical and connected prototypes.
+> Malmö-based product development and small-batch manufacturing in Sweden. CAD, functional prototypes and repeat production of 3D-printed plastic components.
 
 ## Core services
 - Product development and industrial design
@@ -34,6 +34,24 @@ Malmö, Skåne, southern Sweden and Sweden.
 - [English prototyping](https://www.innovatio-brutalis.se/en/prototyping/)
 - [English mechatronics](https://www.innovatio-brutalis.se/en/mechatronics/)
 - [English laser cutting](https://www.innovatio-brutalis.se/en/laser/)
+
+## Small-batch 3D printing in Malmö
+Innovatio Brutalis offers subcontract FDM printing, jigs, fixtures, enclosures and repeat orders. The workshop is expanding to five Bambu Lab printers with the latest H2S addition (three H2S and two X1 Carbon). The machine lineup image is an illustration of the planned expansion. Over 2,000 units of one part have been produced in repeat batches on a documented project. For a quote, specify the revision, quantity per file, function and delivery needs. STEP, STL or a dimensioned sketch can get the discussion started. A sample can be tested for fit before a repeat batch.
+- [Small-batch 3D printing](https://www.innovatio-brutalis.se/en/print/)
+- [3D-printfarm i Malmö](https://www.innovatio-brutalis.se/print/printfarm/)
+- [3D print farm in Sweden](https://www.innovatio-brutalis.se/en/print/3d-print-farm-sweden/)
+- [Legotillverkning av plastdetaljer](https://www.innovatio-brutalis.se/print/legotillverkning/)
+- [Contract manufacturing](https://www.innovatio-brutalis.se/en/print/contract-manufacturing/)
+- [Småserieproduktion](https://www.innovatio-brutalis.se/print/smaserieproduktion/)
+- [Beställningsfrågor](https://www.innovatio-brutalis.se/print/#fragor)
+- [Ordering and repeat orders](https://www.innovatio-brutalis.se/en/print/#questions)
+- [Jigs and fixtures](https://www.innovatio-brutalis.se/en/print/jigs-and-fixtures/)
+- [Engineering plastics](https://www.innovatio-brutalis.se/en/print/engineering-plastics/)
+- [TPU and foamed TPU](https://www.innovatio-brutalis.se/en/print/tpu-foamed-tpu/)
+- [When to choose 3D printing or injection moulding](https://www.innovatio-brutalis.se/en/print/alternative-to-injection-moulding/)
+- [Manufacturing a replacement from the opposite part](https://www.innovatio-brutalis.se/en/scan/#mirror)
+- [Återkommande serieproduktion](https://www.innovatio-brutalis.se/case/smaserieproduktion-3d-print/)
+- [Production case](https://www.innovatio-brutalis.se/en/case/small-batch-3d-printing/)
 
 ## Laser signs, personalised gifts and subcontracting
 Innovatio Brutalis produces laser-cut acrylic lettering, sign components, branding details and low-volume promotional items in Malmö, Sweden. Sign makers, advertising agencies and other businesses can enquire about subcontract laser cutting and engraving, custom design adaptation and small series.

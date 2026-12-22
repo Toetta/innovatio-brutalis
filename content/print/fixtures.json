@@ -1,0 +1,35 @@
+{
+  "photo": "faste",
+  "links": [
+    "polymers",
+    "tpu",
+    "small-batch"
+  ],
+  "services": [
+    "Jigs and fixtures",
+    "Assembly aids",
+    "Custom tooling"
+  ],
+  "sv": {
+    "slug": "fixturer-jiggar",
+    "label": "Fixturer och jiggar",
+    "summary": "Håll, rikta och positionera delar vid montering och provning.",
+    "title": "3D-printade fixturer och jiggar för industrin",
+    "heading": "Fixturer och jiggar för verkstaden",
+    "description": "Vi konstruerar och 3D-printar fixturer, monteringshjälpmedel och jiggar i Malmö. Skicka ritning, foto eller en befintlig detalj som underlag.",
+    "intro": "En fixtur kan hålla ett hölje stadigt medan operatören skruvar, eller hjälpa till att placera en givare på samma ställe vid varje prov. Vi utgår från arbetsmomentet.",
+    "alt": "Exempel på en 3D-printad hållare med formad anliggningsyta",
+    "body": "## Var ska detaljen ligga an?\n\nEtt foto av stationen och en kort beskrivning av arbetsmomentet räcker för en första bedömning. Markera vilka ytor som ska styra läget och var handen eller verktyget måste komma åt.\n\n- **Montering.** Ett anpassat stöd kan hålla ett asymmetriskt hölje medan nästa komponent monteras.\n- **Provning.** Ett fäste kan styra placeringen av en sensor eller kontakt i förhållande till provobjektet.\n- **Hantering.** Ett formpassat tråg kan hålla isär delar mellan två stationer. Mjuka inlägg kan skydda synliga ytor.\n\n## Anpassa för användning och slitage\n\nBerätta hur ofta fixturen ska användas och var krafter, värme eller nötning uppstår. I vissa lägen är ett utbytbart inlägg eller en bearbetad metalldel lämpligare än plast. Vi kan kombinera 3D-print med [CNC-bearbetning](/cnc/) och [laserskurna mallar](/laser/).\n\n## Prova vid den riktiga stationen\n\nKontrollera att detaljen går att lägga i och lyfta ur, att verktyg får plats och att operatören kan arbeta bekvämt innan ni beställer fler exemplar. Har ni ingen ritning kan vi utgå från [en fysisk detalj](/scan/)."
+  },
+  "en": {
+    "slug": "jigs-and-fixtures",
+    "label": "Jigs and fixtures",
+    "summary": "Locate and support parts during assembly and testing.",
+    "title": "3D-printed jigs and fixtures for industry",
+    "heading": "Jigs and fixtures for your workshop",
+    "description": "We design and 3D print assembly aids, jigs and fixtures in Malmö. Start with a drawing, a photo of the workstation or a physical component.",
+    "intro": "A fixture can hold a housing while an operator tightens a screw or position a sensor consistently for a test. We start with the task at your workstation.",
+    "alt": "A printed holder showing a contoured contact surface",
+    "body": "## Which surfaces locate the part?\n\nA photo of the station and a short description of the operation are enough for a first discussion. Mark the locating faces and show where the operator needs room for hands and tools.\n\n- **Assembly.** A shaped support can hold an asymmetric housing while the next component is fitted.\n- **Testing.** A mount can position a sensor or connector relative to the item being tested.\n- **Handling.** A fitted tray can separate parts between workstations. Soft inserts can protect visible surfaces.\n\n## Design for wear\n\nTell us how frequently the fixture will be used and where it will experience heat, mechanical loads or abrasion. A replaceable insert or machined metal contact may be appropriate. We can combine 3D printing with [CNC machining](/en/cnc/) and [laser-cut templates](/en/laser/).\n\n## Try it at the workstation\n\nCheck that the part can be loaded and removed, tools can reach it and the operator can work comfortably before ordering more fixtures. If drawings are unavailable, we can start with [the physical part](/en/scan/)."
+  }
+}

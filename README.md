@@ -8,6 +8,7 @@ Run `npm run build` before publishing (Cloudflare Pages build command: `npm run 
 The build preserves the shop catalog step and also generates:
 
 - Swedish and English prototyping, mechatronics and laser services from [content/pages](content/pages).
+- Swedish and English 3D printing pages from [content/print](content/print). The source pairs both translations and their URLs. A case may also have an English version under the `en` key.
 - Article pages and the article index from [content/articles](content/articles).
 - A shared case layout and case index from [content/cases](content/cases).
 - [sitemap.xml](sitemap.xml), by discovering canonical HTML pages without `noindex`, including English pages.
@@ -36,10 +37,7 @@ Sitemap `lastmod` uses Git history of each page and its content sources rather t
 Dates are omitted for uncommitted changes instead of publishing a stale timestamp; committing and rebuilding
 supplies their actual Git date. Identical generated files are not rewritten.
 
-Public project-inquiry buttons have been removed by owner request. Generated pages show a simple
-Contact section with the selectable email address and location instead. Hand-maintained service pages
-use the same plain contact details; service navigation, purchases and app/feedback actions are unaffected.
-An email-address link still opens the visitor's configured email application; it does not submit a form.
+Only the 3D printing pages include a batch quote button. The visitor can compare 25, 100, 400 or a custom quantity and edit a draft in their own email app. A selectable address and an editable email link also work without scripts. The consent-dependent `quote_request` event measures opening the email link. Only received email confirms an enquiry. Other pages retain plain contact details.
 
 The company uses Schema.org `ProfessionalService` (a valid LocalBusiness/Organization subtype),
 with the existing Person entity and precise service area. Phone numbers, VAT IDs, company LinkedIn links
