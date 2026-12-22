@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/logo-square-180x180.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#262425">
-  <link rel="stylesheet" href="/css/style.css?v=quote1">
+  <link rel="stylesheet" href="/css/style.css?v=quote3">
   <script defer src="/assets/consent.js"></script>
   <link rel="stylesheet" href="/assets/consent.css">
   <script type="application/ld+json">{
@@ -88,7 +88,7 @@
       "name": "Can we get started without a CAD file?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Send photos from several angles, ideally with a ruler in view, and identify the critical dimensions. If you have a physical sample, we can assess whether to measure or 3D scan it before rebuilding the part in CAD."
+        "text": "Yes. We can help you create a 3D model in CAD. Choose CAD help in the form or email photos and key dimensions. If you have a physical sample, we can assess whether to measure or 3D scan it. We can quote the print once the model is ready."
       }
     },
     {
@@ -128,7 +128,7 @@
       "name": "What do you need to estimate cost and lead time?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Send a model or dimensioned sketch, quantities for each variant, delivery location and target date. Include the intended use and any tolerances so we can assess material use, print time and finishing for the quantities you want to compare."
+        "text": "To quote a print, we need a 3D model in STEP, STP, STL or 3MF format and a quantity per model. The geometry determines material use, print time and finishing. Include the intended use, tolerances, delivery location and target date. List several quantities to compare unit prices."
       }
     }
   ]
@@ -137,7 +137,7 @@
 <body>
   <div class="container">
     <div id="site-topbar"></div>
-    <script defer src="/assets/site.js?v=quote2"></script>
+    <script defer src="/assets/site.js?v=quote3"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
     <section class="print-intro print-hub">
       <div class="print-copy">
@@ -237,45 +237,60 @@
     </div>
     <section class="print-faq" id="questions">
       <h2>Questions about ordering 3D-printed parts</h2>
-      <details><summary>Can we get started without a CAD file?</summary><p>Yes. Send photos from several angles, ideally with a ruler in view, and identify the critical dimensions. If you have a physical sample, we can assess whether to measure or 3D scan it before rebuilding the part in CAD.</p></details>
+      <details><summary>Can we get started without a CAD file?</summary><p>Yes. We can help you create a 3D model in CAD. Choose CAD help in the form or email photos and key dimensions. If you have a physical sample, we can assess whether to measure or 3D scan it. We can quote the print once the model is ready.</p></details>
       <details><summary>Can we test one part before ordering a batch?</summary><p>Yes. Tell us how you plan to test it. For a push-fit end cap, for example, you could supply a short section of the profile it fits into. That lets you check how easily the cap goes in and how well it stays in place.</p></details>
       <details><summary>Can you print a large part in one piece?</summary><p>Our largest build volume is 340 × 320 × 340 mm. We check the orientation of the model and the space needed for supports. If a split is necessary, tell us where a joint can be visible and what loads it will carry. A continuous surface may call for another process.</p></details>
       <details><summary>How do we reorder if only one file has changed?</summary><p>Reference the previous order and list the quantity for each part number. Identify the changed files with a date or revision. Let us know which parts should use the same material and colour as before.</p></details>
       <details><summary>Can you match a particular colour or finish?</summary><p>Send a colour reference such as a RAL code and mark the surfaces that will be visible after assembly. We check which materials are available in similar shades. When colour or gloss is critical, we recommend approving a physical sample.</p></details>
-      <details><summary>What do you need to estimate cost and lead time?</summary><p>Send a model or dimensioned sketch, quantities for each variant, delivery location and target date. Include the intended use and any tolerances so we can assess material use, print time and finishing for the quantities you want to compare.</p></details>
+      <details><summary>What do you need to estimate cost and lead time?</summary><p>To quote a print, we need a 3D model in STEP, STP, STL or 3MF format and a quantity per model. The geometry determines material use, print time and finishing. Include the intended use, tolerances, delivery location and target date. List several quantities to compare unit prices.</p></details>
       <p>Missing one side of a pair? <a href="/en/scan/#mirror">How we can mirror an existing part</a>.</p>
     </section>
     <section class="print-quote" id="contact" data-card-id="contact" data-print-inquiry data-language="en" data-subject="Quote request – Small-batch 3D printing">
       <div>
         <p class="print-label">Innovatio Brutalis · Malmö</p>
-        <h2>Request a 3D printing quote</h2>
-        <p>Choose one quantity or compare several. We’ll reply with unit prices and a lead time.</p>
-        <fieldset data-quote-controls hidden>
-          <legend>Which quantities should we quote?</legend>
-          <div class="quote-options">
-            <label><input type="checkbox" autocomplete="off" value="25"> 25 pcs</label>
-            <label><input type="checkbox" autocomplete="off" value="100"> 100 pcs</label>
-            <label><input type="checkbox" autocomplete="off" value="400"> 400 pcs</label>
-            <label class="print-custom">Other quantity <input type="number" inputmode="numeric" min="1" step="1" autocomplete="off" aria-describedby="quote-count" placeholder="Qty"></label>
+        <div data-print-only>
+          <h2>Request a 3D printing quote</h2>
+          <p>We need your 3D model to calculate material use, print time and unit price.</p>
+          <div class="quote-inputs" data-quote-controls hidden>
+            <div class="quote-upload" data-upload>
+              <label for="quote-files">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+                <span>Attach 3D model</span>
+                <small id="quote-formats">STEP, STP, STL, 3MF · Up to 5 files · 10 MB total</small>
+              </label>
+              <input type="file" id="quote-files" aria-describedby="quote-formats file-feedback" accept=".step,.stp,.stl,.3mf" multiple required>
+            </div>
+            <ul data-files aria-label="Selected models" hidden></ul>
+            <small id="file-feedback" role="status" aria-live="polite"></small>
+            <label for="quote-quantity">Quantity</label>
+            <input id="quote-quantity" type="text" required maxlength="250" aria-describedby="quantity-note" placeholder="e.g. 12 housings and 24 lids">
+            <small id="quantity-note">Enter quantities per model or several quantities to compare unit prices.</small>
           </div>
-          <output id="quote-count" aria-live="polite">No quantity selected</output>
-        </fieldset>
+        </div>
+        <div data-cad-only hidden>
+          <h2>Help with your 3D model</h2>
+          <p>Describe what the part needs to do and any critical dimensions. We’ll discuss CAD or 3D scanning first. Once we have the model, we can quote the print.</p>
+          <a href="/en/scan/">How 3D scanning works</a>
+        </div>
+        <button data-switch data-quote-controls hidden type="button">No 3D model yet? Ask for CAD help</button>
       </div>
-      <form data-quote-controls hidden novalidate autocomplete="off" method="post">
+      <form data-quote-controls hidden novalidate autocomplete="off" method="post" enctype="multipart/form-data">
         <label>Your email<input type="email" autocomplete="email" required maxlength="254" placeholder="name@company.com"></label>
-        <label>What would you like to make?<textarea data-message required maxlength="2400" rows="5" placeholder="Describe the part, critical dimensions, material and delivery date. For a repeat order, include the file revision."></textarea></label>
+        <label>What would you like to make?<textarea data-message required maxlength="2400" rows="5" placeholder="Describe the use, material, colour and delivery needs. If unsure of the material, tell us what the part needs to withstand."></textarea></label>
         <div data-verification></div>
         <button class="btn print-primary" type="submit">Send quote request</button>
         <p class="quote-feedback" tabindex="-1" role="status" aria-live="polite"></p>
-        <small>We use your email to reply. This form is protected by Cloudflare Turnstile. <a href="/integritet/#offert">Privacy (in Swedish)</a></small>
+        <small>We use your information to respond. Files are only transferred when you submit the form. Spam protection by Cloudflare Turnstile. <a href="/integritet/#offert">Privacy (in Swedish)</a></small>
       </form>
       <div class="quote-alternative">
-        <p class="quote-files">Have a STEP file, STL, drawing or photo? Send attachments using your own email app.</p>
+        <p class="quote-files">Larger models? Email a sharing link. For CAD help, you can email a sketch or photos with dimensions.</p>
         <a href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>
         <details data-quote-controls hidden>
-          <summary>Use your email app or copy the text</summary>
+          <summary>Gmail, other email apps or copy text</summary>
+          <small data-attach-note>Copy the text, open your email and attach the model there. Files selected here are not transferred automatically.</small>
           <label>Your draft<textarea data-draft rows="7" readonly></textarea></label>
           <button type="button" class="btn" data-copy>Copy text</button>
+          <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=m.arlemark%40innovatio-brutalis.se" target="_blank" rel="noopener noreferrer">Open Gmail on the web</a>
           <a data-mail href="mailto:m.arlemark@innovatio-brutalis.se?subject=Quote%20request%20%E2%80%93%20Small-batch%203D%20printing">Open email app</a>
           <small role="status" data-copy-status></small>
         </details>

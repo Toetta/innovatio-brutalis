@@ -37,7 +37,7 @@ Sitemap `lastmod` uses Git history of each page and its content sources rather t
 Dates are omitted for uncommitted changes instead of publishing a stale timestamp; committing and rebuilding
 supplies their actual Git date. Identical generated files are not rewritten.
 
-The 3D printing form starts with no quantity selected. Visitors can choose one or more quantities or enter a custom number. On explicit submission the form uses Cloudflare Turnstile and the existing Resend integration on the Pages backend. The only recipient is the workshop. Personal details and message content are omitted from analytics. Visitors can also copy the draft or use their own email app for attachments. The address remains visible without JavaScript.
+Printing quotes require a 3D model and a free-text quantity (including quantities per part). The form accepts up to five STEP/STP, STL or 3MF files totalling 10 MB. The browser only uploads files on submission. The Pages function verifies Turnstile, checks the model headers and emails the files to the workshop via Resend. It does not publish models, create file links or insert records into D1. The checks do not prove printability or safety. Handle incoming attachments as untrusted. CAD enquiries have a separate subject and contain no models or quantities. The form works independently of any mail app. The manual email option includes Gmail on the web and requires attaching the files there. The address remains visible without JavaScript.
 
 The company uses Schema.org `ProfessionalService` (a valid LocalBusiness/Organization subtype),
 with the existing Person entity and precise service area. Phone numbers, VAT IDs, company LinkedIn links

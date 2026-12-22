@@ -36,7 +36,7 @@ Malmö, Skåne, southern Sweden and Sweden.
 - [English laser cutting](https://www.innovatio-brutalis.se/en/laser/)
 
 ## Small-batch 3D printing in Malmö
-Innovatio Brutalis offers subcontract FDM printing, jigs, fixtures, enclosures and repeat orders. The workshop is expanding to five Bambu Lab printers with the latest H2S addition (three H2S and two X1 Carbon). The machine lineup image is an illustration of the planned expansion. Over 2,000 units of one part have been produced in repeat batches on a documented project. For a quote, specify the revision, quantity per file, function and delivery needs. STEP, STL or a dimensioned sketch can get the discussion started. A sample can be tested for fit before a repeat batch.
+Innovatio Brutalis offers subcontract FDM printing, jigs, fixtures, enclosures and repeat orders. The workshop is expanding to five Bambu Lab printers with the latest H2S addition (three H2S and two X1 Carbon). The machine lineup image is an illustration of the planned expansion. Over 2,000 units of one part have been produced in repeat batches on a documented project. For a printing quote, attach a STEP, STP, STL or 3MF model and specify the quantities per file, revision, function and delivery needs. Visitors without a 3D model can ask for CAD help first. Photos and sketches help with that initial design discussion. A sample can be tested for fit before a repeat batch.
 - [Small-batch 3D printing](https://www.innovatio-brutalis.se/en/print/)
 - [3D-printfarm i Malmö](https://www.innovatio-brutalis.se/print/printfarm/)
 - [3D print farm in Sweden](https://www.innovatio-brutalis.se/en/print/3d-print-farm-sweden/)

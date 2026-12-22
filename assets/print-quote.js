@@ -1,3 +1,5 @@
+import { checkFiles, hasModelHeader } from "./print-models.js";
+
 // Load the bot check only when someone actually submits a complete enquiry.
 const endpoint = "https://innovatio-brutalis.pages.dev/api/print-quote";
 const siteKey = "0x4AAAAAAChDtETbf_hp3tmL";
@@ -60,47 +62,110 @@ export function initPrintQuote(box, track) {
   const find = (selector) => box.querySelector(selector);
   const t = (sv, en) => box.dataset.language === "en" ? en : sv;
   const form = find("form");
-  const quantities = find("fieldset");
-  const other = find("input[type=number]");
+  const files = find("#quote-files");
+  const upload = find("[data-upload]");
+  const list = find("[data-files]");
+  const fileMsg = find("#file-feedback");
+  const quantity = find("#quote-quantity");
+  const mode = find("[data-switch]");
   const email = find("input[type=email]");
   const message = find("[data-message]");
   const submit = find("button[type=submit]");
   const status = find(".quote-feedback");
   const verification = find("[data-verification]");
-  const count = find("output");
   const draft = find("[data-draft]");
   const mail = find("[data-mail]");
+  const gmail = find("[data-gmail]");
   const copyStatus = find("[data-copy-status]");
-  const link = mail.getAttribute("href");
-  const submitText = submit.textContent;
-  let requestId, sent = false;
+  const recipient = mail.getAttribute("href").split("?")[0];
+  const printText = submit.textContent;
+  const switchText = mode.textContent;
+  const printPlaceholder = message.placeholder;
+  let requestId, sent = false, cad = false, models = [];
 
-  function selection() {
-    const list = Array.from(quantities.querySelectorAll("input:checked"), node => Number(node.value));
-    if (other.validity.valid && Number.isSafeInteger(other.valueAsNumber)) list.push(other.valueAsNumber);
-    return [...new Set(list)].sort((a,b) => a-b);
-  }
   function update() {
-    const numbers = selection();
-    const text = numbers.length ? numbers.join(", ") + t(" st", " pcs") : "";
-    const bad = !other.validity.valid || (other.value && !Number.isSafeInteger(other.valueAsNumber));
-    count.classList.toggle("quote-error", Boolean(bad));
-    count.textContent = bad ? t("Ange ett heltal från 1.", "Enter a whole number of 1 or more.") :
-      text ? t("Valt för offert · ", "Selected for quote · ") + text : t("Inget antal valt", "No quantity selected");
-    draft.value = [
-      t("Hej! Jag vill gärna ha styckpris och leveranstid.", "Hello, could you quote unit prices and a lead time?"),
-      t("Antal  ", "Quantities  ") + (text || "___"), "",
-      message.value.trim() || t("Detalj, material, mått och leveransdatum  ", "Part, material, dimensions and delivery date  "),
-    ].join("\n");
-    mail.setAttribute("href", link + "&body=" + encodeURIComponent(draft.value.replace(/\n/g, "\r\n")));
-    copyStatus.textContent = "";
-  }
-
-  box.addEventListener("input", () => {
     requestId = undefined;
     if (!sent) status.textContent = "";
+    const subject = cad ? t("Hjälp med 3D-modell", "3D modelling enquiry") : box.dataset.subject;
+    const link = recipient + "?subject=" + encodeURIComponent(subject);
+    draft.value = [
+      ...(cad ? [t("Hej! Jag behöver hjälp med en 3D-modell.", "Hello, I need help creating a 3D model.")] : [
+        t("Hej! Jag vill gärna ha styckpris och leveranstid.", "Hello, could you quote unit prices and a lead time?"),
+        t("Antal  ", "Quantities  ") + (quantity.value.trim() || "___"),
+      ]), "", message.value.trim(),
+    ].join("\n");
+    mail.setAttribute("href", link + "&body=" + encodeURIComponent(draft.value.replace(/\n/g, "\r\n")));
+    gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(recipient.slice(7)) + "&su=" + encodeURIComponent(subject);
+    copyStatus.textContent = "";
+  }
+  function fileError(key) {
+    return ({
+      missing: t("Bifoga minst en 3D-modell för att begära pris. Saknar du modell kan du välja CAD-hjälp.", "Attach a 3D model for pricing. If you have no model yet, choose CAD help."),
+      limit: t("Välj högst fem filer på totalt 10 MB. För större modeller kan du mejla en delningslänk.", "Choose up to five files totalling 10 MB. Email a sharing link for larger models."),
+      duplicate: t("Två filer har samma namn. Välj olika filnamn så att vi kan skilja dem åt.", "Two files have the same name. Please use distinct filenames."),
+      format: t("Välj en 3D-modell i STEP, STP, STL eller 3MF. Kontrollera filen och välj den igen.", "Choose a STEP, STP, STL or 3MF model. Check the file and select it again."),
+    })[key];
+  }
+  function showFiles(problem = "") {
+    fileMsg.classList.toggle("quote-error", !!problem);
+    files.setAttribute("aria-invalid", String(!!problem));
+    fileMsg.textContent = problem ? fileError(problem) :
+      models.length ? t("Valda filer", "Selected files") + " · " + models.length : "";
+    list.hidden = !models.length;
+    list.replaceChildren();
+    models.forEach((file, i) => {
+      const row = document.createElement("li"), remove = document.createElement("button");
+      const size = file.size < 1000000 ? Math.ceil(file.size/1000) + " kB" : (file.size/1000000).toFixed(1) + " MB";
+      row.append(file.name + " · " + size);
+      remove.type = "button";
+      remove.textContent = t("Ta bort", "Remove");
+      remove.setAttribute("aria-label", remove.textContent + " " + file.name);
+      remove.addEventListener("click", () => {
+        models.splice(i,1);
+        showFiles();
+        update();
+        files.focus();
+      });
+      row.append(remove);
+      list.append(row);
+    });
+  }
+  function addFiles(items) {
+    if (!items.length || files.disabled) return;
+    const incoming = Array.from(items);
+    const next = [...models, ...incoming];
+    const problem = checkFiles(next);
+    if (!problem) models = next;
+    showFiles(problem);
+    if (problem && models.length) {
+      fileMsg.textContent += t(" Bara filerna i listan kommer att skickas.", " Only the listed files will be sent.");
+    }
     update();
+    files.value = "";
+  }
+  files.addEventListener("change", () => addFiles(files.files));
+  upload.addEventListener("dragover", e => {
+    e.preventDefault();
+    if (!files.disabled) upload.classList.add("dragging");
   });
+  upload.addEventListener("dragleave", () => upload.classList.remove("dragging"));
+  upload.addEventListener("drop", e => {
+    e.preventDefault();
+    upload.classList.remove("dragging");
+    addFiles(e.dataTransfer.files);
+  });
+  mode.addEventListener("click", () => {
+    cad = !cad;
+    find("[data-print-only]").hidden = cad;
+    find("[data-cad-only]").hidden = !cad;
+    find("[data-attach-note]").hidden = cad;
+    mode.textContent = cad ? t("Jag har en modell – begär offert på 3D-print", "I have a model – request a printing quote") : switchText;
+    submit.textContent = cad ? t("Be om CAD-hjälp", "Ask for CAD help") : printText;
+    message.placeholder = cad ? t("Beskriv delen och vad du har för underlag. En skiss, ett foto eller en befintlig detalj kan vara en start.", "Describe your part and what you have. A sketch, a photo or an existing part can be a starting point.") : printPlaceholder;
+    update();
+    box.scrollIntoView({ block: "start" });
+  });
+  for (const control of [quantity, message, email]) control.addEventListener("input", update);
   find("[data-copy]").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(draft.value);
@@ -113,6 +178,11 @@ export function initPrintQuote(box, track) {
   });
   mail.addEventListener("click", () => {
     copyStatus.textContent = t("Öppnas inget mejlprogram? Kopiera texten och använd adressen ovan.", "No email app? Copy the text and use the address above.");
+  });
+
+  gmail.addEventListener("click", () => {
+    copyStatus.textContent = cad ? t("Klistra in din text i Gmail.", "Paste your message in Gmail.") :
+      t("Klistra in texten och bifoga modellen i Gmail.", "Paste the message and attach the model in Gmail.");
   });
 
   function error(node, text) {
@@ -129,22 +199,22 @@ export function initPrintQuote(box, track) {
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (submit.disabled || sent) return;
-    update();
-    const amounts = selection();
-    if (!other.validity.valid || (other.value && !Number.isSafeInteger(other.valueAsNumber))) {
-      return error(other, t("Eget antal måste vara ett heltal från 1.", "Enter a positive whole number."));
-    }
-    if (!amounts.length) {
-      count.textContent = t("Välj minst ett antal eller skriv ett eget.", "Choose a quantity or enter your own.");
-      count.classList.add("quote-error");
-      return error(find("input[type=checkbox]"), count.textContent);
+    if (!cad) {
+      const problem = checkFiles(models);
+      if (problem) {
+        showFiles(problem);
+        files.focus();
+        return;
+      }
+      if (!quantity.value.trim()) return error(quantity, t("Ange önskat antal, gärna per modell.", "Enter a quantity for each model."));
     }
     if (!email.validity.valid || !/^[^\s@,;<>"]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email.value.trim())) {
       return error(email, t("Ange en giltig e-postadress.", "Enter a valid email address."));
     }
     if (!message.value.trim()) return error(message, t("Beskriv kort vad du vill tillverka.", "Briefly describe the part."));
+    const submitText = submit.textContent;
     const busy = (value) => {
-      quantities.disabled = email.disabled = message.disabled = submit.disabled = value;
+      for (const el of [files, quantity, email, message, submit, mode, ...list.querySelectorAll("button")]) el.disabled = value;
       form.setAttribute("aria-busy", String(value));
     };
     const failed = text => {
@@ -158,6 +228,19 @@ export function initPrintQuote(box, track) {
     const unconfirmed = t("Vi kunde inte bekräfta att förfrågan skickades. Försök igen eller kopiera texten och mejla oss direkt.", "We couldn’t confirm your request. Try again or copy your draft and email us directly.");
     busy(true);
     status.classList.remove("quote-error");
+    if (!cad) {
+      status.textContent = t("Kontrollerar filerna…", "Checking files…");
+      for (const file of models) {
+        if (!await hasModelHeader(file).catch(() => false)) {
+          busy(false);
+          status.textContent = "";
+          showFiles("format");
+          fileMsg.textContent = file.name + " · " + fileMsg.textContent;
+          files.focus();
+          return;
+        }
+      }
+    }
     status.textContent = t("Kontrollerar spamskyddet…", "Checking spam protection…");
     submit.textContent = t("Kontrollerar…", "Checking…");
     let token;
@@ -176,12 +259,20 @@ export function initPrintQuote(box, track) {
     submit.textContent = t("Skickar…", "Sending…");
     try {
       requestId ||= crypto.randomUUID();
-      const page = window.location.pathname;
-      status.textContent = t("Skickar förfrågan…", "Sending your request…");
+      const data = new FormData();
+      data.set("kind", cad ? "cad" : "print");
+      data.set("requestId", requestId);
+      data.set("page", window.location.pathname);
+      data.set("email", email.value.trim());
+      data.set("message", message.value.trim());
+      if (!cad) {
+        data.set("quantity", quantity.value.trim());
+        for (const file of models) data.append("model", file, file.name);
+      }
+      status.textContent = cad ? t("Skickar förfrågan…", "Sending your request…") : t("Skickar förfrågan med bilagor…", "Sending your request with attachments…");
       const response = await fetch(endpoint, {
         method: "POST", credentials: "omit", cache: "no-store",
-        headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({ email: email.value.trim(), message: message.value.trim(), quantities: amounts, page, requestId, token }),
+        headers: { "x-print-check": token }, signal: AbortSignal.timeout(120000), body: data,
       });
       const result = await response.json();
       if (!response.ok || result?.ok !== true) {
@@ -189,7 +280,8 @@ export function initPrintQuote(box, track) {
         if (response.status === 403 || response.status === 504) return failed(t("Servern kunde inte verifiera spamskyddet.", "The server could not verify the spam check.") + notSent);
         if (response.status === 503) return failed(t("Mejltjänsten är inte tillgänglig.", "The email service is unavailable.") + notSent);
         if (response.status === 502) return failed(t("Mejltjänsten kunde inte bekräfta leveransen. Kopiera gärna texten och mejla oss direkt.", "The email service could not confirm delivery. You can copy the text and email us directly."));
-        if (response.status === 400 || response.status === 413) return failed(t("Kontrollera e-postadress, antal och meddelandets längd.", "Check your email address, quantities and message length.") + notSent);
+        if (response.status === 413 || response.status === 422) return failed(fileError(response.status === 413 ? "limit" : "format") + notSent);
+        if (response.status === 400 || response.status === 415) return failed(t("Kontrollera e-postadress, antal och meddelandets längd.", "Check your email address, quantities and message length.") + notSent);
         return failed(unconfirmed);
       }
       sent = true;
@@ -197,7 +289,7 @@ export function initPrintQuote(box, track) {
       submit.textContent = t("Förfrågan skickad", "Request sent");
       status.textContent = t("Tack! Vi återkommer till din e-postadress.", "Thank you. We’ll reply by email.");
       status.focus();
-      track("quote_request", { service: "print", category: "print" });
+      track(cad ? "cad_request" : "quote_request", { service: "print", category: "print" });
     } catch {
       if (!sent) failed(unconfirmed);
     }

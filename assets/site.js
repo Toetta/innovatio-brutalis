@@ -746,7 +746,7 @@
     const quote = document.querySelector("[data-print-inquiry]");
     if (!quote || quote.dataset.ready) return;
     try {
-      const { initPrintQuote } = await import("/assets/print-quote.js?v=2");
+      const { initPrintQuote } = await import("/assets/print-quote.js?v=3");
       initPrintQuote(quote, gaEvent);
     } catch {
       // The visible email address remains available if the module cannot load.

@@ -1488,22 +1488,26 @@ footer{
   .print-quote .quote-alternative {grid-column:1; grid-row:2}
 }
 .print-quote:has(form[hidden]) {grid-template-columns:1fr}
-.print-quote fieldset {min-width:0; margin:22px 0 0; padding:0; border:0}
-.print-quote legend,.print-quote form label {font-weight:650; padding:0}
-.print-quote .quote-options {display:flex; flex-wrap:wrap; gap:9px; margin:12px 0}
-.print-quote .quote-options label {
-  display:flex; align-items:center; gap:7px; padding:9px 11px; border:1px solid #867360;
-  border-radius:7px; cursor:pointer; font-size:15px; min-height:44px;
-}
-.print-quote .quote-options label:has(:checked) {background:#43301e; border-color:var(--brass-light)}
-.print-quote .quote-options .print-custom {padding:0 10px 0 0; border:0}
-.print-quote input {accent-color:#e2af77; margin:0}
-.print-quote input[type=checkbox] {width:17px; height:17px}
-.print-quote input:not([type=checkbox]),.print-quote textarea {
+.print-quote .quote-inputs {margin:20px 0 0}
+.print-quote label {font-weight:650}
+.print-quote .quote-upload {position:relative; border:1px dashed #c49365; background:#211d19; border-radius:10px}
+.print-quote .quote-upload label {display:grid; grid-template-columns:auto 1fr; gap:3px 12px; align-items:center; padding:16px; color:var(--brass-light)}
+.print-quote .quote-upload svg {width:23px; height:23px; grid-row:1 / 3}
+.print-quote .quote-upload small {font-weight:400; margin:0; line-height:1.55}
+.print-quote .quote-upload:is(:hover,.dragging,:focus-within) {background:#43301e; border-style:solid; outline:2px solid #ffc67d; outline-offset:2px}
+.print-quote .quote-upload input {position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer}
+.print-quote .quote-upload input:disabled {cursor:default}
+.print-quote [data-files] {list-style:none; margin:8px 0; padding:0}
+.print-quote [data-files] li {display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid #493c30; font-size:14px}
+.print-quote :is([data-switch],[data-files] button) {font:inherit; border:0; background:none; color:var(--brass-light); text-decoration:underline; text-underline-offset:3px; padding:10px 0; text-align:left}
+.print-quote [data-files] button {flex:none; min-height:40px}
+.print-quote [data-switch] {margin-top:5px; font-size:15px}
+.print-quote .quote-inputs > label {display:block; margin-top:17px}
+.print-quote .quote-inputs > input {margin:7px 0}
+.print-quote input:not([type=file]),.print-quote textarea {
   display:block; font:inherit; font-size:16px; font-weight:400; line-height:1.45; color:inherit;
   width:100%; min-width:0; background:#1b1816; border:1px solid #867360; border-radius:6px; padding:10px 12px;
 }
-.print-quote input[type=number] {width:7em}
 .print-quote form {display:flex; flex-direction:column; gap:14px; min-width:0; align-self:start}
 .print-quote form :is(input,textarea),.print-quote details textarea {margin-top:7px}
 .print-quote textarea {resize:vertical}
@@ -1511,10 +1515,12 @@ footer{
 .print-quote :is(button,input,textarea,summary):focus-visible {outline:2px solid #ffc67d; outline-offset:3px}
 .print-quote :is(button,summary) {cursor:pointer}
 .print-quote button:disabled {opacity:.76; cursor:default}
-.print-quote output,.print-quote summary {color:var(--brass-light); font-weight:600; font-size:15px}
-.print-quote output {display:block; min-height:24px}
+.print-quote summary {color:var(--brass-light); font-weight:600; font-size:15px}
 .print-quote .quote-files,.print-quote small {font-size:14px; color:#cfc6bf; margin:0 0 5px}
 .print-quote summary {padding:12px 0}
+.print-quote [data-gmail],.print-quote [data-mail] {display:inline-block; padding:9px 0; margin-right:12px; font-size:15px}
+.print-quote #file-feedback:not(:empty) {margin-top:9px}
+.print-quote :is(.quote-feedback,#file-feedback) {line-height:1.5}
 .print-quote [data-copy] {margin:10px 12px 8px 0; font-size:14px; letter-spacing:0; text-transform:none; border-radius:7px}
 .print-quote small {display:block}
 .print-quote .quote-feedback {margin:0; color:#c1e8c1; font-weight:600}
@@ -1532,8 +1538,7 @@ footer{
   .print-samples img {max-height:300px}
   .home-production {gap:16px}
   .home-production img {height:160px}
-  .print-quote .quote-options {gap:6px}
-  .print-quote .quote-options label {padding:8px}
+  .print-quote .quote-upload label {padding:12px; gap:3px 10px}
   .print-links a {padding-block:15px}
   .print-farm {margin-top:22px}
   .print-intro.print-wide {padding:0; background:none; border:0}

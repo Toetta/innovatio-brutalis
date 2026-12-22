@@ -7,6 +7,7 @@ import { runInNewContext } from "node:vm";
 import { areaServed, origin, renderMarkdown, jsonLd, pageHtml, serviceBodyHtml } from "./seo-html.mjs";
 import { buildSeo, htmlFiles, root } from "./build-seo.mjs";
 import { onRequest } from "../functions/_middleware.js";
+import { checkFiles, hasModelHeader, maxModelBytes } from "../assets/print-models.js";
 import { onRequestOptions, onRequestPost } from "../functions/api/print-quote.js";
 
 const read = (file) => readFile(path.join(root, ...file.split("/")), "utf8");
@@ -432,8 +433,11 @@ test("Only print pages offer batch quote buttons and preserve direct email conta
       assert.match(email.searchParams.get("subject"), /Offertförfrågan|Quote request/);
       assert.ok(html.includes('href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>'));
       assert.ok(html.includes('class="btn print-primary" href="' + anchor + '"'));
-      assert.deepEqual(tags(html,"input").filter(input => input.type === "checkbox").map(input => input.value), ["25","100","400"]);
-      assert.ok(tags(html,"input").some(input => input.type === "number" && input.min === "1"));
+      assert.ok(!tags(html,"input").some(input => input.type === "checkbox" || input.type === "number"));
+      assert.ok(tags(html,"input").some(input => input.type === "text" && input.id === "quote-quantity"));
+      assert.match(html, /type="file"[^>]+accept="\.step,\.stp,\.stl,\.3mf" multiple required/);
+      assert.match(html, /data-switch/);
+      assert.match(html, /data-gmail href="https:\/\/mail.google.com\/mail\//);
     }
     for (const link of tags(html, "a")) {
       const isButton = (link.class || "").split(/\s+/).includes("btn");
@@ -631,25 +635,34 @@ test("Noindex headers preserve API/payment responses and maintenance behavior", 
 });
 
 test("JavaScript syntax is valid", () => {
-  for (const file of ["assets/site.js", "assets/print-quote.js", "functions/api/print-quote.js", "tools/build-seo.mjs", "tools/seo-html.mjs", "tools/print-seo.mjs", "functions/_middleware.js"]) {
+  for (const file of ["assets/site.js", "assets/print-quote.js", "assets/print-models.js", "functions/api/print-quote.js", "tools/build-seo.mjs", "tools/seo-html.mjs", "tools/print-seo.mjs", "functions/_middleware.js"]) {
     execFileSync(process.execPath, ["--check", path.join(root, ...file.split("/"))], { stdio: "pipe" });
   }
 });
 
 test("Only validated enquiries from the site can reach the fixed workshop address", async (t) => {
   const mockEnv = { EMAIL_PROVIDER: "resend", TURNSTILE_SECRET: "test", RESEND_API_KEY: "test" };
+  const source = "ISO-10303-21;\nHEADER;\nENDSEC;\nDATA;\nENDSEC;\nEND-ISO-10303-21;";
+  const step = new File([source], "Kåpa-v2.STEP");
+  const mesh = new Uint8Array(84+50*1000);
+  new DataView(mesh.buffer).setUint32(80,1000,true);
+  const stl = new File([mesh],"lock.stl");
   const inquiry = {
-    quantities: [100, 25, 100, 74], page: "/en/print/small-batch-production/",
-    email: "customer@example.org", message: "Twelve test fixtures", token: "mock",
+    kind:"print", quantity: "12 höljen och 24 lock", page: "/en/print/small-batch-production/",
+    email: "customer@example.org", message: "Twelve test fixtures",
     requestId: "11111111-2222-4333-8444-333333333333",
   };
-  const context = (fields = {}, env = {}, from = origin, method = "POST") => ({
-    env: { ...mockEnv, ...env },
-    request: new Request("https://innovatio-brutalis.pages.dev/api/print-quote", {
-      method, headers: { origin: from, "content-type": "application/json" },
-      body: method === "POST" ? JSON.stringify({ ...inquiry, ...fields }) : null,
-    }),
-  });
+  const context = (fields = {}, env = {}, from = origin, method = "POST", files = [step,stl]) => {
+    const body = new FormData();
+    for (const [k,v] of Object.entries({ ...inquiry, ...fields })) body.set(k,v);
+    for (const file of files) body.append("model",file);
+    return {
+      env: { ...mockEnv, ...env },
+      request: new Request("https://innovatio-brutalis.pages.dev/api/print-quote", {
+        method, headers: { origin: from, "x-print-check": "test" }, body: method === "POST" ? body : null,
+      }),
+    };
+  };
   const calls = [];
   let action = "print_quote", hostname = new URL(origin).hostname, delivered = true, verifierOnline = true;
   t.mock.method(globalThis, "fetch", async (url, opts) => {
@@ -665,10 +678,21 @@ test("Only validated enquiries from the site can reach the fixed workshop addres
   assert.equal(preflight.status, 204);
   assert.equal(preflight.headers.get("access-control-allow-origin"), origin);
   assert.equal((await onRequestPost(context({}, {}, "https://example.org"))).status, 403);
-  for (const fields of [{ quantities: [] }, { quantities: [0] }, { quantities: [0.5] }, { quantities: ["25"] },
-    { email: "x@t.io\nbcc:hello@example.org" }, { message: " " }, { page: "/shop/" }, { token: "" }]) {
+  assert.match(preflight.headers.get("access-control-allow-headers"), /x-print-check/);
+  const missingCheck = context();
+  missingCheck.request.headers.delete("x-print-check");
+  assert.equal((await onRequestPost(missingCheck)).status,403);
+  for (const fields of [{ quantity: "" }, { quantity: "1\n2" }, { kind: "cad" }, { kind:"other" },
+    { email: "x@t.io\nbcc:hello@example.org" }, { message: " " }, { page: "/shop/" }]) {
     assert.equal((await onRequestPost(context(fields))).status, 400);
   }
+  for (const files of [[], [new File(["test"],"x.exe")], [new File(["text"],"x.stl")], [step,step]]) {
+    assert.equal((await onRequestPost(context({}, {}, origin, "POST", files))).status,422);
+  }
+  assert.equal(checkFiles([new File([new Uint8Array(maxModelBytes+1)],"big.stl")]), "limit");
+  assert.equal(checkFiles(Array(6).fill(stl)), "limit");
+  assert.ok(await hasModelHeader(new File(["solid item\nfacet normal 0 0 1\nouter loop\nvertex 0 0 0"],"item.stl")));
+  assert.ok(!await hasModelHeader(new File(["not a 3mf"],"part.3mf")));
   action = "login";
   assert.equal((await onRequestPost(context())).status, 403);
   action = "print_quote";
@@ -696,6 +720,15 @@ test("Only validated enquiries from the site can reach the fixed workshop addres
   const { payload } = calls[1];
   assert.deepEqual(payload.to, ["m.arlemark@innovatio-brutalis.se"]);
   assert.equal(payload.reply_to, inquiry.email);
-  assert.ok(payload.text.includes("25, 74, 100"));
+  assert.ok(payload.text.includes(inquiry.quantity));
+  assert.equal(payload.attachments.length,2);
+  assert.equal(payload.attachments[0].filename, "1-Kåpa-v2.step");
+  assert.equal(Buffer.from(payload.attachments[0].content,'base64').toString(),source);
+  assert.deepEqual(Buffer.from(payload.attachments[1].content,'base64'),Buffer.from(mesh));
+  const help = await onRequestPost(context({kind:"cad", quantity:""}, {}, origin, "POST", []));
+  assert.equal(help.status,200);
+  assert.equal(calls[2].payload.attachments,undefined);
+  assert.match(calls[2].payload.subject,/CAD/);
+  assert.doesNotMatch(calls[2].payload.text,/Antal/);
   assert.ok(payload.text.includes(inquiry.message));
 });
