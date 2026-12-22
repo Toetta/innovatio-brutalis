@@ -193,7 +193,7 @@ export const pageHtml = (page, content, schemas = [], layout = {}) => {
   <link rel="apple-touch-icon" href="/logo-square-180x180.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#262425">
-  <link rel="stylesheet" href="/css/style.css${page.nav === "print" ? "?v=quote1" : ""}">
+  <link rel="stylesheet" href="/css/style.css${page.nav === "print" ? "?v=quote3" : ""}">
   <script defer src="/assets/consent.js"></script>
   <link rel="stylesheet" href="/assets/consent.css">
   ${schemas.map(jsonLd).join("\n  ")}
@@ -201,7 +201,7 @@ export const pageHtml = (page, content, schemas = [], layout = {}) => {
 <body>
   <div class="container">
     <div id="site-topbar"></div>
-    <script defer src="/assets/site.js${page.nav === "print" ? "?v=quote2" : ""}"></script>
+    <script defer src="/assets/site.js${page.nav === "print" ? "?v=quote3" : ""}"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
     ${layout.hero || `<section class="hero" style="text-align:left;">
       <div class="brand-hero"><picture>

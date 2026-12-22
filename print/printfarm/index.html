@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/logo-square-180x180.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#262425">
-  <link rel="stylesheet" href="/css/style.css?v=quote1">
+  <link rel="stylesheet" href="/css/style.css?v=quote3">
   <script defer src="/assets/consent.js"></script>
   <link rel="stylesheet" href="/assets/consent.css">
   <script type="application/ld+json">{
@@ -76,7 +76,7 @@
 <body>
   <div class="container">
     <div id="site-topbar"></div>
-    <script defer src="/assets/site.js?v=quote2"></script>
+    <script defer src="/assets/site.js?v=quote3"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
     <section class="print-intro print-wide">
       <div class="print-copy">
@@ -98,7 +98,7 @@
 <p><strong>Sedan planerar vi omgångarna.</strong> Om målet är att få ut kompletta satser tidigt kan vi prioritera de delar som tar längst tid. Har ni flera varianter är det bra att ange antal per variant och vilka som behövs först.</p>
 <p><strong>Till sist bedömer vi leveranstiden.</strong> Antalet skrivare är en del av kalkylen. Antal delar per byggplatta, materialbyten, efterarbete och kontroller påverkar också hur snabbt en serie blir klar.</p>
 <h2>Behöver ni förstärka er egen produktion?</h2>
-<p>Vi finns i Malmö och hjälper företag i Skåne och övriga Sverige. Skicka underlag, antal och önskat leveransdatum för <a href="/print/legotillverkning/">legotillverkning</a>. Läs också om <a href="/case/smaserieproduktion-3d-print/">ett uppdrag med över 2 000 exemplar</a>.</p></article>
+<p>Vi finns i Malmö och hjälper företag i Skåne och övriga Sverige. Skicka 3D-modell, antal och önskat leveransdatum för <a href="/print/legotillverkning/">legotillverkning</a>. Läs också om <a href="/case/smaserieproduktion-3d-print/">ett uppdrag med över 2 000 exemplar</a>.</p></article>
     <nav class="print-directory" aria-labelledby="topics">
       <h2 id="topics">Relaterade tjänster</h2>
       <div class="print-links">
@@ -110,34 +110,49 @@
     <section class="print-quote" id="kontakt" data-card-id="contact" data-print-inquiry data-language="sv" data-subject="Offertförfrågan – Vår printfarm i Malmö">
       <div>
         <p class="print-label">Innovatio Brutalis · Malmö</p>
-        <h2>Begär offert på 3D-print</h2>
-        <p>Välj ett antal eller jämför flera. Vi återkommer med styckpris och leveranstid.</p>
-        <fieldset data-quote-controls hidden>
-          <legend>Vilka antal vill du ha pris på?</legend>
-          <div class="quote-options">
-            <label><input type="checkbox" autocomplete="off" value="25"> 25 st</label>
-            <label><input type="checkbox" autocomplete="off" value="100"> 100 st</label>
-            <label><input type="checkbox" autocomplete="off" value="400"> 400 st</label>
-            <label class="print-custom">Eget antal <input type="number" inputmode="numeric" min="1" step="1" autocomplete="off" aria-describedby="quote-count" placeholder="Antal"></label>
+        <div data-print-only>
+          <h2>Begär offert på 3D-print</h2>
+          <p>Vi behöver din 3D-modell för att beräkna materialåtgång, utskriftstid och styckpris.</p>
+          <div class="quote-inputs" data-quote-controls hidden>
+            <div class="quote-upload" data-upload>
+              <label for="quote-files">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+                <span>Bifoga 3D-modell</span>
+                <small id="quote-formats">STEP, STP, STL, 3MF · Max 5 filer · 10 MB totalt</small>
+              </label>
+              <input type="file" id="quote-files" aria-describedby="quote-formats file-feedback" accept=".step,.stp,.stl,.3mf" multiple required>
+            </div>
+            <ul data-files aria-label="Valda modeller" hidden></ul>
+            <small id="file-feedback" role="status" aria-live="polite"></small>
+            <label for="quote-quantity">Antal</label>
+            <input id="quote-quantity" type="text" required maxlength="250" aria-describedby="quantity-note" placeholder="T.ex. 12 höljen och 24 lock">
+            <small id="quantity-note">Ange antal per modell eller flera antal för att jämföra styckpris.</small>
           </div>
-          <output id="quote-count" aria-live="polite">Inget antal valt</output>
-        </fieldset>
+        </div>
+        <div data-cad-only hidden>
+          <h2>Hjälp med 3D-modellen</h2>
+          <p>Beskriv vad delen ska göra och vilka mått som är viktiga. Vi återkommer om CAD eller 3D-skanning. När modellen är klar kan vi räkna på utskriften.</p>
+          <a href="/scan/">Så fungerar 3D-skanning</a>
+        </div>
+        <button data-switch data-quote-controls hidden type="button">Saknar du modell? Be om CAD-hjälp</button>
       </div>
-      <form data-quote-controls hidden novalidate autocomplete="off" method="post">
+      <form data-quote-controls hidden novalidate autocomplete="off" method="post" enctype="multipart/form-data">
         <label>Din e-post<input type="email" autocomplete="email" required maxlength="254" placeholder="namn@foretag.se"></label>
-        <label>Vad vill du tillverka?<textarea data-message required maxlength="2400" rows="5" placeholder="Beskriv detaljen, viktiga mått, material och önskat leveransdatum. Vid återbeställning, ange gärna filversion."></textarea></label>
+        <label>Vad vill du tillverka?<textarea data-message required maxlength="2400" rows="5" placeholder="Beskriv användning, material, färg och önskad leverans. Osäker på materialet? Beskriv vad delen ska tåla."></textarea></label>
         <div data-verification></div>
         <button class="btn print-primary" type="submit">Skicka offertförfrågan</button>
         <p class="quote-feedback" tabindex="-1" role="status" aria-live="polite"></p>
-        <small>Vi använder din e-post för att svara. Formuläret skyddas av Cloudflare Turnstile. <a href="/integritet/#offert">Integritet</a></small>
+        <small>Vi använder ditt underlag för att besvara förfrågan. Filer skickas först när du skickar formuläret. Spamskydd via Cloudflare Turnstile. <a href="/integritet/#offert">Integritet</a></small>
       </form>
       <div class="quote-alternative">
-        <p class="quote-files">Vill du bifoga STEP, STL, ritning eller foto? Skicka filerna med ditt eget mejlprogram.</p>
+        <p class="quote-files">Större modeller? Mejla en delningslänk. För CAD-hjälp kan du mejla en skiss eller foton med mått.</p>
         <a href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>
         <details data-quote-controls hidden>
-          <summary>Använd eget mejl eller kopiera texten</summary>
+          <summary>Gmail, annat mejlprogram eller kopiera text</summary>
+          <small data-attach-note>Kopiera texten, öppna ditt mejl och bifoga modellen där. Valda filer följer inte med automatiskt.</small>
           <label>Ditt mejlutkast<textarea data-draft rows="7" readonly></textarea></label>
           <button type="button" class="btn" data-copy>Kopiera text</button>
+          <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=m.arlemark%40innovatio-brutalis.se" target="_blank" rel="noopener noreferrer">Öppna Gmail på webben</a>
           <a data-mail href="mailto:m.arlemark@innovatio-brutalis.se?subject=Offertf%C3%B6rfr%C3%A5gan%20%E2%80%93%20V%C3%A5r%20printfarm%20i%20Malm%C3%B6">Öppna i mejlprogram</a>
           <small role="status" data-copy-status></small>
         </details>

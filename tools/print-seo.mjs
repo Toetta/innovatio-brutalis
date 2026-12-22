@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { areaServed, escapeHtml as esc, origin, pageHtml, renderMarkdown } from "./seo-html.mjs";
 
-const quantities = [25, 100, 400];
+import { modelTypes, maxModels, maxModelBytes } from "../assets/print-models.js";
 const address = "m.arlemark@innovatio-brutalis.se";
 const routeFor = (slug, lang) => `${lang === "en" ? "/en" : ""}/print/${slug ? slug + "/" : ""}`;
 const caseRoute = (en) => en ? "/en/case/small-batch-3d-printing/" : "/case/smaserieproduktion-3d-print/";
@@ -13,32 +13,49 @@ function quoteHtml(page, en) {
   return `<section class="print-quote" id="${en ? "contact" : "kontakt"}" data-card-id="contact" data-print-inquiry data-language="${page.lang}" data-subject="${esc(subject)}">
       <div>
         <p class="print-label">Innovatio Brutalis · Malmö</p>
-        <h2>${t("Begär offert på 3D-print", "Request a 3D printing quote")}</h2>
-        <p>${t("Välj ett antal eller jämför flera. Vi återkommer med styckpris och leveranstid.", "Choose one quantity or compare several. We’ll reply with unit prices and a lead time.")}</p>
-        <fieldset data-quote-controls hidden>
-          <legend>${t("Vilka antal vill du ha pris på?", "Which quantities should we quote?")}</legend>
-          <div class="quote-options">
-            ${quantities.map(q => `<label><input type="checkbox" autocomplete="off" value="${q}"> ${q} ${t("st", "pcs")}</label>`).join("\n            ")}
-            <label class="print-custom">${t("Eget antal", "Other quantity")} <input type="number" inputmode="numeric" min="1" step="1" autocomplete="off" aria-describedby="quote-count" placeholder="${t("Antal", "Qty")}"></label>
+        <div data-print-only>
+          <h2>${t("Begär offert på 3D-print", "Request a 3D printing quote")}</h2>
+          <p>${t("Vi behöver din 3D-modell för att beräkna materialåtgång, utskriftstid och styckpris.", "We need your 3D model to calculate material use, print time and unit price.")}</p>
+          <div class="quote-inputs" data-quote-controls hidden>
+            <div class="quote-upload" data-upload>
+              <label for="quote-files">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+                <span>${t("Bifoga 3D-modell", "Attach 3D model")}</span>
+                <small id="quote-formats">STEP, STP, STL, 3MF · ${t("Max", "Up to")} ${maxModels} ${t("filer", "files")} · ${maxModelBytes/1e6} MB ${t("totalt", "total")}</small>
+              </label>
+              <input type="file" id="quote-files" aria-describedby="quote-formats file-feedback" accept="${modelTypes}" multiple required>
+            </div>
+            <ul data-files aria-label="${t("Valda modeller", "Selected models")}" hidden></ul>
+            <small id="file-feedback" role="status" aria-live="polite"></small>
+            <label for="quote-quantity">${t("Antal", "Quantity")}</label>
+            <input id="quote-quantity" type="text" required maxlength="250" aria-describedby="quantity-note" placeholder="${t("T.ex. 12 höljen och 24 lock", "e.g. 12 housings and 24 lids")}">
+            <small id="quantity-note">${t("Ange antal per modell eller flera antal för att jämföra styckpris.", "Enter quantities per model or several quantities to compare unit prices.")}</small>
           </div>
-          <output id="quote-count" aria-live="polite">${t("Inget antal valt", "No quantity selected")}</output>
-        </fieldset>
+        </div>
+        <div data-cad-only hidden>
+          <h2>${t("Hjälp med 3D-modellen", "Help with your 3D model")}</h2>
+          <p>${t("Beskriv vad delen ska göra och vilka mått som är viktiga. Vi återkommer om CAD eller 3D-skanning. När modellen är klar kan vi räkna på utskriften.", "Describe what the part needs to do and any critical dimensions. We’ll discuss CAD or 3D scanning first. Once we have the model, we can quote the print.")}</p>
+          <a href="${en ? "/en/scan/" : "/scan/"}">${t("Så fungerar 3D-skanning", "How 3D scanning works")}</a>
+        </div>
+        <button data-switch data-quote-controls hidden type="button">${t("Saknar du modell? Be om CAD-hjälp", "No 3D model yet? Ask for CAD help")}</button>
       </div>
-      <form data-quote-controls hidden novalidate autocomplete="off" method="post">
+      <form data-quote-controls hidden novalidate autocomplete="off" method="post" enctype="multipart/form-data">
         <label>${t("Din e-post", "Your email")}<input type="email" autocomplete="email" required maxlength="254" placeholder="${t("namn@foretag.se", "name@company.com")}"></label>
-        <label>${t("Vad vill du tillverka?", "What would you like to make?")}<textarea data-message required maxlength="2400" rows="5" placeholder="${t("Beskriv detaljen, viktiga mått, material och önskat leveransdatum. Vid återbeställning, ange gärna filversion.", "Describe the part, critical dimensions, material and delivery date. For a repeat order, include the file revision.")}"></textarea></label>
+        <label>${t("Vad vill du tillverka?", "What would you like to make?")}<textarea data-message required maxlength="2400" rows="5" placeholder="${t("Beskriv användning, material, färg och önskad leverans. Osäker på materialet? Beskriv vad delen ska tåla.", "Describe the use, material, colour and delivery needs. If unsure of the material, tell us what the part needs to withstand.")}"></textarea></label>
         <div data-verification></div>
         <button class="btn print-primary" type="submit">${t("Skicka offertförfrågan", "Send quote request")}</button>
         <p class="quote-feedback" tabindex="-1" role="status" aria-live="polite"></p>
-        <small>${t("Vi använder din e-post för att svara. Formuläret skyddas av Cloudflare Turnstile.", "We use your email to reply. This form is protected by Cloudflare Turnstile.")} <a href="/integritet/#offert">${t("Integritet", "Privacy (in Swedish)")}</a></small>
+        <small>${t("Vi använder ditt underlag för att besvara förfrågan. Filer skickas först när du skickar formuläret. Spamskydd via Cloudflare Turnstile.", "We use your information to respond. Files are only transferred when you submit the form. Spam protection by Cloudflare Turnstile.")} <a href="/integritet/#offert">${t("Integritet", "Privacy (in Swedish)")}</a></small>
       </form>
       <div class="quote-alternative">
-        <p class="quote-files">${t("Vill du bifoga STEP, STL, ritning eller foto? Skicka filerna med ditt eget mejlprogram.", "Have a STEP file, STL, drawing or photo? Send attachments using your own email app.")}</p>
+        <p class="quote-files">${t("Större modeller? Mejla en delningslänk. För CAD-hjälp kan du mejla en skiss eller foton med mått.", "Larger models? Email a sharing link. For CAD help, you can email a sketch or photos with dimensions.")}</p>
         <a href="mailto:${address}">${address}</a>
         <details data-quote-controls hidden>
-          <summary>${t("Använd eget mejl eller kopiera texten", "Use your email app or copy the text")}</summary>
+          <summary>${t("Gmail, annat mejlprogram eller kopiera text", "Gmail, other email apps or copy text")}</summary>
+          <small data-attach-note>${t("Kopiera texten, öppna ditt mejl och bifoga modellen där. Valda filer följer inte med automatiskt.", "Copy the text, open your email and attach the model there. Files selected here are not transferred automatically.")}</small>
           <label>${t("Ditt mejlutkast", "Your draft")}<textarea data-draft rows="7" readonly></textarea></label>
           <button type="button" class="btn" data-copy>${t("Kopiera text", "Copy text")}</button>
+          <a data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=${encodeURIComponent(address)}" target="_blank" rel="noopener noreferrer">${t("Öppna Gmail på webben", "Open Gmail on the web")}</a>
           <a data-mail href="mailto:${address}?subject=${encodeURIComponent(subject)}">${t("Öppna i mejlprogram", "Open email app")}</a>
           <small role="status" data-copy-status></small>
         </details>

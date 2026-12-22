@@ -77,7 +77,7 @@
     "faq": [
       {
         "question": "Kan vi få hjälp utan en CAD-fil?",
-        "answer": "Ja. Skicka foton från flera håll, gärna med en linjal i bild, och ange vilka mått som är avgörande. Har ni en fysisk förlaga kan vi bedöma om den ska mätas upp eller 3D-skannas innan vi ritar den i CAD."
+        "answer": "Ja. Vi kan hjälpa er att ta fram en 3D-modell i CAD. Välj CAD-hjälp i formuläret eller mejla foton och viktiga mått. Har ni en fysisk förlaga kan vi bedöma om den ska mätas upp eller 3D-skannas. Vi räknar på utskriften när modellen är klar."
       },
       {
         "question": "Kan vi beställa en provdetalj före serien?",
@@ -97,7 +97,7 @@
       },
       {
         "question": "Vad behöver ni för att ge pris och leveranstid?",
-        "answer": "Skicka en modell eller måttsatt skiss, antal per variant, önskad leveransort och datum. Beskriv också användningen och eventuella toleranser. Vi kan då bedöma materialåtgång, utskriftstid och efterarbete för de antal ni vill jämföra."
+        "answer": "För en offert på 3D-print behöver vi en 3D-modell i STEP, STP, STL eller 3MF och antal per modell. Vi använder geometrin för att bedöma materialåtgång, utskriftstid och efterarbete. Ange gärna användning, toleranser, leveransort och önskat datum. Skriv flera antal om ni vill jämföra styckpris."
       }
     ]
   },
@@ -159,7 +159,7 @@
     "faq": [
       {
         "question": "Can we get started without a CAD file?",
-        "answer": "Yes. Send photos from several angles, ideally with a ruler in view, and identify the critical dimensions. If you have a physical sample, we can assess whether to measure or 3D scan it before rebuilding the part in CAD."
+        "answer": "Yes. We can help you create a 3D model in CAD. Choose CAD help in the form or email photos and key dimensions. If you have a physical sample, we can assess whether to measure or 3D scan it. We can quote the print once the model is ready."
       },
       {
         "question": "Can we test one part before ordering a batch?",
@@ -179,7 +179,7 @@
       },
       {
         "question": "What do you need to estimate cost and lead time?",
-        "answer": "Send a model or dimensioned sketch, quantities for each variant, delivery location and target date. Include the intended use and any tolerances so we can assess material use, print time and finishing for the quantities you want to compare."
+        "answer": "To quote a print, we need a 3D model in STEP, STP, STL or 3MF format and a quantity per model. The geometry determines material use, print time and finishing. Include the intended use, tolerances, delivery location and target date. List several quantities to compare unit prices."
       }
     ]
   }
