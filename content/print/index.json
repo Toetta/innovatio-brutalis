@@ -41,8 +41,8 @@
         "id": "project-snapjack",
         "photo": "snapjack",
         "alt": "Grön SnapJack-prototyp med synliga förstärkningsribbor och ledade infästningar",
-        "heading": "Funktionsprototyp för SnapJack",
-        "body": "På den monterade prototypen syns hur de printade delarna, lederna och anliggningsytorna samverkar. [Se hela SnapJack-prototypen](/print/alternativ-till-formsprutning/#snapjack)."
+        "heading": "SnapJack för CrossFit",
+        "body": "Vi konstruerade och 3D-printade både utseendemodeller och funktionsmodeller för utvärdering under CrossFit-träning. [Se hur SnapJack är uppbyggd](/print/alternativ-till-formsprutning/#snapjack)."
       },
       {
         "id": "project-airflow",
@@ -123,8 +123,8 @@
         "id": "project-snapjack",
         "photo": "snapjack",
         "alt": "Green SnapJack prototype with visible reinforcing ribs and pivoting joints",
-        "heading": "SnapJack functional prototype",
-        "body": "The assembled prototype shows how the printed parts, pivots and contact surfaces fit together. [See the complete prototype](/en/print/alternative-to-injection-moulding/#snapjack)."
+        "heading": "SnapJack for CrossFit",
+        "body": "We designed and 3D printed both appearance models and functional prototypes for evaluation during CrossFit workouts. [See how SnapJack fits together](/en/print/alternative-to-injection-moulding/#snapjack)."
       },
       {
         "id": "project-airflow",

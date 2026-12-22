@@ -489,7 +489,17 @@ test("Workshop photos, end caps, SnapJack and vehicle work are available in both
     assert.match(caps, i ? /silver-grey/ : /silvergrå/);
     assert.match(vehicle, /Audi A2 TDI/);
     assert.match(details.join(" "), i ? /liquid reservoir/ : /vätskebehållare/);
-    assert.ok(details.some(html => tags(html, "a").some(tag => tag.href?.startsWith("https://www.instagram.com/getsnapjack"))));
+    const snapjack = details.find(html => html.includes('id="snapjack"'));
+    assert.ok(snapjack && tags(snapjack, "a").some(tag => tag.href?.startsWith("https://www.instagram.com/getsnapjack")));
+    const prototyping = await read(routeFile(i ? "/en/prototyping/" : "/prototypframtagning/"));
+    for (const html of [hub, prototyping, snapjack]) {
+      const body = html.split("<body>")[1];
+      assert.match(body, /SnapJack/);
+      assert.match(body, /CrossFit/);
+      assert.match(body, i ? /appearance model/i : /utseendemodell/i);
+      assert.match(body, i ? /functional prototype/i : /funktionsmodell/i);
+      if (html !== snapjack) assert.ok(tags(body, "a").some(tag => tag.href === new URL(canonicalOf(snapjack)).pathname + "#snapjack"));
+    }
     for (const html of details) {
       const example = schemasOf(html)[0].subjectOf;
       if (!example) continue;

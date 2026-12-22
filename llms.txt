@@ -57,7 +57,7 @@ Innovatio Brutalis offers subcontract FDM printing, jigs, fixtures, enclosures a
 For a new construction project Innovatio Brutalis made metallic silver-grey PETG end caps for two different profiles. Both the batch and the fitted cap can be seen in the project photographs.
 - [3D-printade listavslut i PETG](https://www.innovatio-brutalis.se/case/listavslut-petg/)
 - [PETG end caps and their fit on a profile](https://www.innovatio-brutalis.se/en/case/petg-end-caps/)
-- [SnapJack functional prototype](https://www.innovatio-brutalis.se/en/print/alternative-to-injection-moulding/#snapjack)
+- [SnapJack appearance models and functional prototypes](https://www.innovatio-brutalis.se/en/print/alternative-to-injection-moulding/#snapjack) designed and 3D printed by Innovatio Brutalis for evaluation during CrossFit workouts.
 - [Airflow model](https://www.innovatio-brutalis.se/en/print/contract-manufacturing/#airflow)
 - [Thin-walled PP liquid reservoir for a functional model](https://www.innovatio-brutalis.se/en/print/engineering-plastics/#pp)
 - [Audi A2 TDI door speaker adapters](https://www.innovatio-brutalis.se/en/automotive/#audi-a2)
