@@ -805,9 +805,17 @@ footer{
 }
 /* ===== PROJECT GRID ===== */
 
+.automotive-print-parts .project-content > :is(h3,p) {margin:0; overflow-wrap:anywhere; hyphens:auto}
+.automotive-print-parts .project-content h3 {line-height:1.26}
+.automotive-print-parts .project-thumb {cursor:zoom-in}
+@media (max-width:899px) {
+  .card[data-card-id="automotive-main"], .hero.automotive-hero {min-width:0; overflow-wrap:anywhere; hyphens:auto}
+  .hero.automotive-hero {grid-template-columns:minmax(0,1fr)}
+  .card[data-card-id="automotive-main"] .scooter-specials__header h2 {font-size:clamp(22px,6.2vw,30px)}
+}
 .project-grid{
   display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap:24px;
   margin-top:20px;
 }
@@ -1447,6 +1455,19 @@ footer{
 .print-samples img,.print-samples video,.print-videos iframe {width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:10px; border:0}
 .print-samples h3 {margin:14px 0 8px; line-height:1.25}
 .print-samples p {margin:8px 0; font-size:15px}
+.print-photo,.print-photo img {display:block; border-radius:10px}
+.print-photo img {width:100%; height:auto; cursor:zoom-in}
+.print-photo:hover,.print-photo:focus-visible {outline:2px solid var(--brass-light); outline-offset:3px}
+.print-example {
+  display:grid; grid-template-columns:1.15fr 1fr; align-items:center;
+  gap:clamp(18px,4vw,48px); margin:42px 0; padding-block:30px;
+  border-block:1px solid #47392d; scroll-margin-top:100px;
+}
+.print-example h2 {font-size:clamp(24px,3vw,34px); line-height:1.15; letter-spacing:-.03em; margin:12px 0}
+.print-example > div > p:not(.print-label) {line-height:1.65; color:#d5cfc9; max-width:58ch}
+.print-photos {display:flex; gap:12px; align-items:center; justify-content:center}
+.print-photos .print-photo {min-width:0}
+.print-photos img {max-height:430px; width:auto; max-width:100%; margin:auto}
 .print-work summary {cursor:pointer; color:var(--brass-light); padding:10px 0}
 .print-videos {border-block:1px solid #47392d; padding-block:8px}
 .print-faq {margin:36px 0}
@@ -1474,7 +1495,7 @@ footer{
 .print-quote input[type=number] {font:inherit; font-size:16px; color:inherit; width:7em; background:#1b1816; border:1px solid #826441; border-radius:5px; padding:8px}
 .print-quote small {display:block; color:#c2b9ae; margin-top:10px}
 @media(max-width:760px) {
-  .print-intro,.home-production,.print-quote,.print-info,.print-links,.print-samples {grid-template-columns:minmax(0,1fr)}
+  .print-intro,.home-production,.print-quote,.print-info,.print-links,.print-samples,.print-example {grid-template-columns:minmax(0,1fr)}
   .print-intro {margin-top:0; padding:20px; gap:20px}
   .print-fact {flex-wrap:wrap; gap:8px 14px; padding-top:16px; margin-top:20px}
   .print-fact > span {flex:1 1 124px}

@@ -1,0 +1,24 @@
+{
+  "slug": "listavslut-petg",
+  "title": "3D-printade listavslut för två profiler",
+  "description": "En fastighetsägare behövde listavslut till ett nybygge. Vi anpassade delarna till två olika profiler och tillverkade serien i silvergrå PETG med metallicfinish.",
+  "category": "Småserieproduktion · PETG",
+  "layout": "production",
+  "published": true,
+  "author": "Malkus Arlemark",
+  "image": "/assets/print/listavslut-serie.webp",
+  "image_alt": "En serie silvergrå 3D-printade listavslut med små fästtappar på baksidan",
+  "sources": [
+    "/assets/print/listavslut-serie.webp",
+    "/assets/print/listavslut-monterat.webp"
+  ],
+  "body": "## Samma kulör, två passformer\n\nPå håll ser avsluten likadana ut. Skillnaden sitter på baksidan, där varje avslut ska passa just sin profil. Vi anpassade utformningen till de två tvärsnitten så att båda varianterna fick samma uttryck när de satt på plats.\n\nBeställaren ville ha en silvergrå yta med metallicglans. Vi 3D-printade båda varianterna i PETG med den önskade kulören.\n\n![Silvergrått listavslut i PETG monterat på änden av en spårad profil](/assets/print/listavslut-monterat.webp)\n\n## Behöver ni ändlock till en profil?\n\nEn kort provbit av varje profil är ett bra underlag för att kontrollera passformen. Om ni saknar en ritning kan ni börja med ett foto rakt mot änden, gärna med en linjal i bild. Ange antal per variant och skicka gärna ett kulörprov om avslutet ska matcha en befintlig yta.\n\n[Be om pris på listavslut](/print/smaserieproduktion/#kontakt) eller läs om [val av plast för 3D-print](/print/tekniska-plaster/).",
+  "en": {
+    "slug": "petg-end-caps",
+    "title": "3D-printed end caps for two different profiles",
+    "description": "A property owner needed matching end caps for a new construction project. We adapted the caps to two profiles and printed both versions in metallic silver-grey PETG.",
+    "category": "Small-batch production · PETG",
+    "image_alt": "Batch of metallic silver-grey 3D-printed end caps with small locating tabs on the back",
+    "body": "## One finish, two different fits\n\nThe caps look alike from the front. The difference is on the back, where each cap has to fit its own profile. We adapted the geometry to the two cross-sections to give both versions a consistent appearance once fitted.\n\nThe property owner requested a metallic silver-grey finish. We 3D printed both versions in PETG in the chosen colour.\n\n![Silver-grey PETG end cap fitted to a grooved profile](/assets/print/listavslut-monterat.webp)\n\n## Need end caps for a specific profile?\n\nA short sample of each profile helps us check the fit. If you have no drawing, start with a photo taken square on to the end of each profile, ideally with a ruler in view. Specify quantities for each version and include a colour sample if the cap needs to match an existing finish.\n\n[Request a quote for end caps](/en/print/small-batch-production/#contact) or read about [choosing materials for 3D printing](/en/print/engineering-plastics/)."
+  }
+}
