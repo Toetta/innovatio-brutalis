@@ -1,0 +1,35 @@
+{
+  "photo": "glasogon",
+  "links": [
+    "polymers",
+    "fixtures",
+    "small-batch"
+  ],
+  "services": [
+    "Flexible TPU 3D printing",
+    "Foamed TPU",
+    "Functional prototypes"
+  ],
+  "sv": {
+    "slug": "tpu-skummad-tpu",
+    "label": "TPU och skummad TPU",
+    "summary": "Prova böjlighet, grepp och dämpning innan ni väljer utförande.",
+    "title": "3D-print i TPU och skummad TPU i Malmö",
+    "heading": "Flexibla detaljer i TPU och skummad TPU",
+    "description": "Prova 3D-print i flexibel TPU eller skummad TPU för grepp, skydd och mjuka inlägg. Vi tar fram provdelar utifrån hur mycket de ska böjas eller tryckas ihop.",
+    "intro": "Ska ett skydd böjas tillbaka eller ett inlägg ge efter när det belastas? Vi kan ta fram provdelar med olika geometri och känsla innan ni beställer en serie.",
+    "alt": "En grön, böjlig glasögonbåge i TPU provas för hand",
+    "body": "## När detaljen ska böjas\n\nI våra [glasögonbågar i TPU](/case/okrossbara-glasogon-prototypframtagning/) skulle bågen kunna flexa samtidigt som glasen hölls på plats. Genom att ändra radier och väggtjocklek kunde vi prova hur olika delar av bågen betedde sig.\n\n## När detaljen ska tryckas ihop\n\nMed skummad TPU kan vi variera hur mycket materialet expanderar under utskriften. Temperatur och geometri påverkar hur fast eller mjuk den färdiga delen känns. Det kan vara användbart för ett grepp, ett formpassat inlägg eller en mjuk kontaktyta i en fixtur.\n\n[Se våra försök med skummad TPU](https://lnkd.in/p/dHxgf5sr)\n\n## Så jämför vi provdelarna\n\nEn konkret beskrivning hjälper mer än ordet ”mjuk”. Ange till exempel hur många millimeter ett inlägg får tryckas ihop vid en viss belastning och hur snabbt det behöver återta formen. En referensbit fungerar också bra. Vi kan då föreslå provvarianter som ni jämför i rätt miljö."
+  },
+  "en": {
+    "slug": "tpu-foamed-tpu",
+    "label": "TPU and foamed TPU",
+    "summary": "Test flexibility, grip and cushioning with physical samples.",
+    "title": "Flexible TPU and foamed TPU 3D printing in Malmö",
+    "heading": "Flexible parts in TPU and foamed TPU",
+    "description": "Trial flexible TPU and foamed TPU for grips, protective parts and cushioning. Compare samples based on how far your part should bend or compress.",
+    "intro": "Does your part need to bend back into place or compress under load? Test variations in geometry and feel before choosing a design for production.",
+    "alt": "A flexible green TPU spectacle frame being bent by hand",
+    "body": "## Parts that need to flex\n\nFor our [TPU spectacle frames (project in Swedish)](/case/okrossbara-glasogon-prototypframtagning/), the frame had to flex while retaining the lenses. Adjusting the radii and wall thickness let us test how different sections behaved.\n\n## Parts that need to compress\n\nWith foamed TPU we can vary how much the polymer expands during printing. Temperature and geometry influence how firm the finished part feels. Potential uses include grips, contoured inserts and soft contact surfaces for fixtures.\n\n[See our foamed TPU print trials](https://lnkd.in/p/dHxgf5sr)\n\n## Comparing samples\n\nGive us a practical target for softness. For example, how many millimetres should the pad compress under a particular load and how quickly should it recover? A reference sample also helps. We can then suggest variations for you to compare in the actual application."
+  }
+}

@@ -15,6 +15,16 @@ const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, "
 const canonicalOf = (html) => tags(html, "link").find((tag) => tag.rel === "canonical")?.href;
 const metaOf = (html, name) => tags(html, "meta").find((tag) => tag.name === name || tag.property === name)?.content;
 const schemasOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+const printPairs = [
+  ["/print/smaserieproduktion/", "/en/print/small-batch-production/"],
+  ["/print/legotillverkning/", "/en/print/contract-manufacturing/"],
+  ["/print/alternativ-till-formsprutning/", "/en/print/alternative-to-injection-moulding/"],
+  ["/print/fixturer-jiggar/", "/en/print/jigs-and-fixtures/"],
+  ["/print/tekniska-plaster/", "/en/print/engineering-plastics/"],
+  ["/print/tpu-skummad-tpu/", "/en/print/tpu-foamed-tpu/"],
+  ["/print/printfarm/", "/en/print/3d-print-farm-sweden/"],
+];
+const productionPair = ["/case/smaserieproduktion-3d-print/", "/en/case/small-batch-3d-printing/"];
 const expectedRoutes = [
   "/", "/prototypframtagning/", "/mekatronik/", "/laser/", "/engineering/", "/scan/", "/print/", "/cnc/", "/coding/",
   "/automotive/", "/scooter-conversions/", "/fu-bookkeeping/", "/articles/", "/case/", "/shop/",
@@ -23,7 +33,7 @@ const expectedRoutes = [
   "/articles/prototypframtagning-i-malmo/", "/articles/reverse-engineering-reservdelar/",
   "/articles/3d-print-eller-cnc/", "/case/okrossbara-glasogon-prototypframtagning/",
   "/case/quattrini-insug-cad-3d-print/", "/case/moderna-museet-additiv-tillverkning/",
-  "/case/smaserieproduktion-3d-print/",
+  ...productionPair, ...printPairs.flat(),
 ];
 const routeFile = (route) => `${route.slice(1)}index.html`;
 
@@ -113,6 +123,7 @@ test("Landing pages have unique titles/descriptions, one H1, canonical and socia
 
 test("Hreflang pairs are reciprocal with the Swedish URL as x-default", async () => {
   const pairs = [
+    ...printPairs, productionPair,
     ["/", "/en/"], ["/prototypframtagning/", "/en/prototyping/"], ["/mekatronik/", "/en/mechatronics/"],
     ...["cnc", "laser", "print", "scan", "engineering", "coding", "automotive", "scooter-conversions", "fu-bookkeeping"].map((slug) => [`/${slug}/`, `/en/${slug}/`]),
   ];
@@ -159,7 +170,7 @@ test("All local links, images and fragments on indexable pages resolve", async (
 });
 
 test("Service area, company and visible FAQ data are consistent", async () => {
-  for (const route of ["/print/", "/cnc/", "/laser/", "/scan/", "/en/print/", "/en/cnc/", "/en/laser/", "/en/scan/", "/prototypframtagning/", "/en/prototyping/", "/mekatronik/", "/en/mechatronics/"]) {
+  for (const route of [...printPairs.flat(), "/print/", "/cnc/", "/laser/", "/scan/", "/en/print/", "/en/cnc/", "/en/laser/", "/en/scan/", "/prototypframtagning/", "/en/prototyping/", "/mekatronik/", "/en/mechatronics/"]) {
     const html = await read(routeFile(route));
     const schemas = schemasOf(html);
     const service = schemas.find((schema) => schema["@type"] === "Service");
@@ -168,8 +179,9 @@ test("Service area, company and visible FAQ data are consistent", async () => {
     assert.equal(service.provider["@id"], origin + "/#org");
     for (const schema of schemas.filter((item) => item["@type"] === "FAQPage")) {
       for (const question of schema.mainEntity) {
-        assert.ok(html.includes(question.name));
-        assert.ok(html.includes(question.acceptedAnswer.text));
+        const visible = decode(html.split("<body>")[1]);
+        assert.ok(visible.includes(question.name));
+        assert.ok(visible.includes(question.acceptedAnswer.text));
       }
     }
   }
@@ -396,15 +408,33 @@ test("Service section inserts reject invalid anchors and video IDs and escape te
   assert.equal(serviceBodyHtml({ body: "Plain" }), renderMarkdown("Plain"));
 });
 
-test("Public pages show contact details rather than project-inquiry buttons", async () => {
+test("Only print pages offer batch quote buttons and preserve direct email contact", async () => {
   for (const route of expectedRoutes) {
     const html = await read(routeFile(route));
+    const print = /^\/(?:en\/)?print\//.test(route);
+    const anchor = route.startsWith("/en/") ? "#contact" : "#kontakt";
+    const events = tags(html, "a").filter((link) => link["data-ga-event"] === "quote_request");
+    assert.equal(events.length, print ? 1 : 0, route);
+    if (print) {
+      const email = new URL(events[0].href);
+      assert.equal(email.protocol, "mailto:");
+      assert.equal(email.pathname, "m.arlemark@innovatio-brutalis.se");
+      assert.match(email.searchParams.get("body"), /25, 100, 400/);
+      assert.match(email.searchParams.get("body"), /revision/);
+      assert.match(email.searchParams.get("subject"), /Offertförfrågan|Quote request/);
+      assert.ok(html.includes('href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>'));
+      assert.ok(html.includes('class="btn print-primary" href="' + anchor + '"'));
+      assert.deepEqual(tags(html,"input").filter(input => input.type === "checkbox").map(input => input.value), ["25","100","400"]);
+      assert.ok(tags(html,"input").some(input => input.type === "number" && input.min === "1"));
+    }
     for (const link of tags(html, "a")) {
       const isButton = (link.class || "").split(/\s+/).includes("btn");
       const url = new URL(link.href, origin + route);
       const isContact = url.protocol === "mailto:" || (url.origin === origin && ["#kontakt", "#contact"].includes(url.hash));
-      assert.ok(!(isButton && isContact), `Project/contact button remains: ${route} -> ${link.href}`);
-      assert.notEqual(link["data-ga-event"], "quote_request", route);
+      if (isButton && isContact) {
+        assert.ok(print && link.class === "btn print-primary", route);
+        assert.ok(link.href === anchor || link.href === events[0].href, route);
+      }
     }
     assert.doesNotMatch(html, /Skicka en projektförfrågan|Send a project inquiry/);
   }
@@ -414,6 +444,26 @@ test("Public pages show contact details rather than project-inquiry buttons", as
     assert.ok(html.includes('href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a>'));
     assert.doesNotMatch(html, /class="btn"|quote_request/);
   }
+});
+
+test("Both production hubs expose real examples, order questions, the illustrated fleet and all topics without JS", async () => {
+  for (const [i, route] of ["/print/", "/en/print/"].entries()) {
+    const hub = await read(routeFile(route));
+    const home = await read(i ? "en/index.html" : "index.html");
+    assert.ok(tags(home, "a").some(link => link.class?.includes("print-primary") && link.href === route));
+    const catalog = schemasOf(home)[0]["@graph"].find(item => item.hasOfferCatalog).hasOfferCatalog;
+    assert.ok(catalog.itemListElement.some(entry => entry.itemOffered["@id"] === origin + route + "#service"));
+    assert.equal(schemasOf(hub).find(item => item["@type"] === "FAQPage").mainEntity.length, 6);
+    assert.ok(hub.includes('href="' + productionPair[i] + '"'));
+    for (const pair of printPairs) assert.ok(hub.includes('href="' + pair[i] + '"'));
+    assert.ok(hub.indexOf('src="/assets/print/serie.webp"') < hub.indexOf('src="/assets/print/printfarm.webp"'));
+    for (const page of [hub, await read(routeFile(printPairs.at(-1)[i]))]) {
+      const body = page.split("<body>")[1];
+      assert.match(body, /<figcaption>Illustration/);
+      assert.match(body, i ? /three H2S and two X1 Carbon/ : /tre H2S och två X1 Carbon/);
+    }
+  }
+  for (const route of expectedRoutes) assert.doesNotMatch(await read(routeFile(route)), /assets\/3d-print-farm\.jpeg/);
 });
 
 test("Laser click tracking uses the shared event handler once per event in both languages", async () => {
@@ -531,7 +581,7 @@ test("Noindex headers preserve API/payment responses and maintenance behavior", 
 });
 
 test("JavaScript syntax is valid", () => {
-  for (const file of ["assets/site.js", "tools/build-seo.mjs", "tools/seo-html.mjs", "functions/_middleware.js"]) {
+  for (const file of ["assets/site.js", "tools/build-seo.mjs", "tools/seo-html.mjs", "tools/print-seo.mjs", "functions/_middleware.js"]) {
     execFileSync(process.execPath, ["--check", path.join(root, ...file.split("/"))], { stdio: "pipe" });
   }
 });

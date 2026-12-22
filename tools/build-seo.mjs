@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile, mkdir, unlink, rmdir } from "node:fs/prom
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { printPages, productionCase } from "./print-seo.mjs";
 import { areaServed, cardsHtml, escapeHtml, origin, pageHtml, renderMarkdown, serviceBodyHtml } from "./seo-html.mjs";
 
 export const root = fileURLToPath(new URL("..", import.meta.url));
@@ -69,8 +70,16 @@ export const buildSeo = async () => {
   for (const kind of ["articles", "cases"]) {
     const routeKind = kind === "cases" ? "case" : "articles";
     const entries = await loadEntries(kind);
-    for (const entry of entries) {
-      const route = `/${routeKind}/${entry.slug}/`;
+    const localized = entries.flatMap((entry) => {
+      if (!entry.en) return [entry];
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.en.slug)) throw new Error("Invalid translation slug");
+      return [
+        { ...entry, alternate: `/en/${routeKind}/${entry.en.slug}/` },
+        { ...entry, ...entry.en, lang: "en", alternate: `/${routeKind}/${entry.slug}/` },
+      ];
+    });
+    for (const entry of localized) {
+      const route = `${entry.lang === "en" ? "/en" : ""}/${routeKind}/${entry.slug}/`;
       const author = entry.author
         ? { "@type": "Person", name: entry.author }
         : { "@type": "Organization", "@id": `${origin}/#org`, name: "Innovatio Brutalis" };
@@ -81,7 +90,7 @@ export const buildSeo = async () => {
         description: entry.description,
         url: origin + route,
         mainEntityOfPage: { "@type": "WebPage", "@id": origin + route },
-        inLanguage: "sv-SE",
+        inLanguage: entry.lang === "en" ? "en" : "sv-SE",
         author,
         publisher: { "@id": `${origin}/#org`, "@type": "Organization", name: "Innovatio Brutalis", logo: { "@type": "ImageObject", url: `${origin}/assets/logo.png` } },
         image: new URL(entry.image || "/assets/og-image.jpg", origin).href,
@@ -91,12 +100,16 @@ export const buildSeo = async () => {
       const date = entry.date ? `<time datetime="${escapeHtml(entry.date)}">${escapeHtml(entry.date.slice(0, 10))}</time> · ` : "";
       const image = entry.image ? `<img src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.image_alt || entry.title)}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:var(--radius);">` : "";
       const content = `<article class="card" style="margin-top:28px;">
-  <p><a href="/${routeKind}/">${kind === "articles" ? "Alla artiklar" : "Alla case"}</a> · ${escapeHtml(entry.category || routeKind)}</p>
+  <p>${entry.lang === "en" ? '<a href="/en/print/">3D printing</a>' : `<a href="/${routeKind}/">${kind === "articles" ? "Alla artiklar" : "Alla case"}</a>`} · ${escapeHtml(entry.category || routeKind)}</p>
   <p>${date}${escapeHtml(entry.author || "Innovatio Brutalis")}</p>
   ${image}
   ${renderMarkdown(entry.body, entry.title)}
 </article>`;
-      const file = await writePage(route, pageHtml({ ...entry, route, kind: routeKind, heading: entry.title, title: `${entry.title} | Innovatio Brutalis` }, content, [schema]));
+      const feature = kind === "cases" && entry.layout === "production" ? productionCase(entry) : null;
+      const file = await writePage(route, pageHtml(
+        { ...entry, route, kind: routeKind, heading: entry.title, title: `${entry.title} | Innovatio Brutalis` },
+        feature?.content ?? content, [schema], feature ? { hero: feature.hero } : {},
+      ));
       generated.add(file);
       sources.set(file, [entry.source]);
     }
@@ -153,6 +166,12 @@ ${page.project_links?.length ? `<section class="card" style="margin-top:28px;">
 ${faq}`;
     const file = await writePage(page.route, pageHtml(page, content, schemas));
     sources.set(file, [source]);
+    generated.add(file);
+  }
+
+  for (const { route, html, files } of await printPages(path.join(root, "content", "print"))) {
+    const file = await writePage(route, html);
+    sources.set(file, files);
     generated.add(file);
   }
 

@@ -9,9 +9,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Prototypframtagning &amp; produktutveckling i Malmö | Innovatio Brutalis</title>
+  <title>Produktutveckling &amp; 3D-print i Malmö | Innovatio Brutalis</title>
 
-  <meta name="description" content="Produktutveckling, prototypframtagning och mekatronik i Malmö, Skåne och södra Sverige. Från idé och systemarkitektur till fysisk och uppkopplad prototyp.">
+  <meta name="description" content="Från produktutveckling och prototyper till 3D-print i småserier. Vår verkstad i Malmö hjälper företag i Skåne, södra Sverige och övriga landet.">
 
   <link rel="canonical" href="https://www.innovatio-brutalis.se/">
 
@@ -30,8 +30,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Innovatio Brutalis">
   <meta property="og:locale" content="sv_SE">
-  <meta property="og:title" content="Prototypframtagning &amp; produktutveckling i Malmö | Innovatio Brutalis">
-  <meta property="og:description" content="Från idé och systemarkitektur till fysisk och uppkopplad prototyp. Produktutveckling, mekatronik, CAD och småserieproduktion med bas i Malmö.">
+  <meta property="og:title" content="Produktutveckling &amp; 3D-print i Malmö | Innovatio Brutalis">
+  <meta property="og:description" content="Från produktutveckling och prototyper till 3D-print i småserier. Vår verkstad i Malmö hjälper företag i Skåne, södra Sverige och övriga landet.">
   <meta property="og:url" content="https://www.innovatio-brutalis.se/">
   <meta property="og:image" content="https://www.innovatio-brutalis.se/assets/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -41,8 +41,8 @@
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Prototypframtagning &amp; produktutveckling i Malmö | Innovatio Brutalis">
-  <meta name="twitter:description" content="Produktutveckling, mekatronik och uppkopplade prototyper. Bas i Malmö, för företag i Skåne och södra Sverige.">
+  <meta name="twitter:title" content="Produktutveckling &amp; 3D-print i Malmö | Innovatio Brutalis">
+  <meta name="twitter:description" content="Från produktutveckling och prototyper till 3D-print i småserier. Vår verkstad i Malmö hjälper företag i Skåne, södra Sverige och övriga landet.">
   <meta name="twitter:image" content="https://www.innovatio-brutalis.se/assets/og-image.jpg">
   <meta name="twitter:image:alt" content="Innovatio Brutalis – förhandsbild">
 
@@ -100,7 +100,19 @@
           {"@type": "Place", "name": "Southern Sweden"},
           {"@type": "Country", "name": "Sweden", "identifier": "SE"}
         ],
-        "description": "Malmöbaserad utvecklingspartner inom produktutveckling, prototypframtagning, mekatronik, engineering och småskalig teknisk tillverkning. CAD, mekanik, 3D-print, CO₂-laserskärning, CNC och reverse engineering kombineras med ESP32/Arduino, sensorer, aktuatorer, displayer, RFID/NFC, BLE, Wi-Fi och appkommunikation — från idé och systemarkitektur till fungerande fysisk och uppkopplad prototyp.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Utveckling och tillverkning i Malmö",
+          "itemListElement": [
+            {"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://www.innovatio-brutalis.se/print/#service","name":"3D-print i småserier","url":"https://www.innovatio-brutalis.se/print/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"Produktutveckling och prototyper","url":"https://www.innovatio-brutalis.se/prototypframtagning/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"3D-scanning och reverse engineering","url":"https://www.innovatio-brutalis.se/scan/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"CO₂-laserskärning och gravyr","url":"https://www.innovatio-brutalis.se/laser/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"CNC-bearbetning","url":"https://www.innovatio-brutalis.se/cnc/"}},
+            {"@type":"Offer","itemOffered":{"@type":"Service","name":"Mekatroniska prototyper","url":"https://www.innovatio-brutalis.se/mekatronik/"}}
+          ]
+        },
+        "description": "Innovatio Brutalis utvecklar produkter och tillverkar småserier av 3D-printade plastdetaljer i Malmö. I verkstaden kombinerar vi CAD, reverse engineering, CNC-bearbetning, CO₂-laserskärning och mekatronik. Vi bygger också uppkopplade prototyper med ESP32/Arduino, RFID/NFC, BLE och Wi-Fi.",
         "sameAs": [
           "https://www.linkedin.com/in/malkus-arlemark-2b996311/"
         ]
@@ -119,7 +131,7 @@
     <script defer src="/assets/site.js"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
 
-    <section class="hero">
+    <section class="hero home-intro">
       <div class="brand-hero">
         <picture>
           <source srcset="/assets/logo.webp" type="image/webp">
@@ -129,11 +141,21 @@
 
       <h1>Produktutveckling &amp; prototyper i Malmö</h1>
 
-      <p class="tagline">
-        Innovatio Brutalis hjälper företag i Malmö, Skåne och södra Sverige från behov, koncept och systemarkitektur till CAD, mekatronik, fungerande fysisk och uppkopplad prototyp, verifiering och småserieproduktion.
-      </p>
+      <p class="tagline">Vi utvecklar produkter och bygger fungerande prototyper. Har ni redan en CAD-fil kan vår verkstad i Malmö ta den direkt till 3D-print i småserier.</p>
       <div class="cta-row">
         <a class="btn" href="/prototypframtagning/">Från idé till fungerande prototyp</a>
+        <a class="btn print-primary" href="/print/">3D-print för småserier</a>
+      </div>
+    </section>
+
+    <section class="home-production">
+      <img src="/assets/print/serie-560.webp" width="560" height="665" alt="Rader av vita 3D-printade ställ" decoding="async">
+      <div>
+        <p class="print-label">Tillverkat i vår verkstad i Malmö</p>
+        <h2>Över 2 000 exemplar av samma detalj</h2>
+        <p>Vi har tillverkat och levererat detaljen i flera omgångar till samma kund. Med 3D-print kan ni beställa fler när de behövs och ändra konstruktionen inför nästa serie.</p>
+        <a href="/case/smaserieproduktion-3d-print/">Se hur vi gjorde <span aria-hidden="true">→</span></a>
+        <a href="/print/#kontakt">Jämför styckpriser <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
@@ -156,7 +178,7 @@
           <li><a href="/prototypframtagning/">Funktionell prototyp</a></li>
           <li>Test &amp; verifiering</li>
           <li>Iteration</li>
-          <li>Småserieproduktion</li>
+          <li><a href="/print/smaserieproduktion/">Småserieproduktion med 3D-print</a></li>
         </ol>
         <p>Prototypen behöver inte stanna vid mekanik. Innovatio Brutalis bygger även mekatroniska prototyper där mekanik, elektronik, firmware och kommunikation arbetar tillsammans – exempelvis med ESP32/Arduino, sensorer, aktuatorer, e-ink-displayer, RFID/NFC, Bluetooth Low Energy (BLE) och Wi-Fi.</p>
         <p><a href="/mekatronik/">Mekatroniska och uppkopplade prototyper</a> knyter ihop den fysiska produkten med styrning och appkommunikation.</p>
@@ -173,7 +195,7 @@
           <li><a href="/automotive/#scooter-specials">Scooterkonvertering &amp; specialbyggen</a></li>
           <li><a href="/cnc/">CNC-bearbetning</a></li>
           <li><a href="/laser/">CO₂-laserskärning: paneler, transparent akryl och fixturer</a></li>
-          <li><a href="/print/">3D-print</a></li>
+          <li><a href="/print/">3D-print för företag och småserier</a></li>
           <li><a href="/scan/">3D-scanning</a></li>
           <li><a href="/case/">Dokumenterade projekt och case</a></li>
           <li><a href="/articles/">Artiklar om utveckling och tillverkning</a></li>

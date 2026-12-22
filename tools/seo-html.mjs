@@ -152,7 +152,7 @@ ${cards.join("\n")}
 
 export const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data, null, 2).replace(/</g, "\\u003c")}</script>`;
 
-export const pageHtml = (page, content, schemas = []) => {
+export const pageHtml = (page, content, schemas = [], layout = {}) => {
   const en = page.lang === "en";
   const url = origin + page.route;
   const title = escapeHtml(page.title);
@@ -187,7 +187,9 @@ export const pageHtml = (page, content, schemas = []) => {
   <meta name="twitter:description" content="${description}">
   <meta name="twitter:image" content="${escapeHtml(image)}">
   <meta name="ib-nav-section" content="${page.nav || page.kind || (en ? "prototyping" : "prototypframtagning")}">
-  <link rel="icon" href="/favicon.ico" sizes="any">
+  ${layout.cta ? `<meta name="ib-topbar-cta-label" content="${escapeHtml(layout.cta)}">
+  <meta name="ib-topbar-cta-href" content="#${en ? "contact" : "kontakt"}">
+  ` : ""}<link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/logo-square-180x180.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#262425">
@@ -201,20 +203,20 @@ export const pageHtml = (page, content, schemas = []) => {
     <div id="site-topbar"></div>
     <script defer src="/assets/site.js"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
-    <section class="hero" style="text-align:left;">
+    ${layout.hero || `<section class="hero" style="text-align:left;">
       <div class="brand-hero"><picture>
         <source srcset="/assets/logo.webp" type="image/webp">
         <img src="/assets/logo.png" alt="Innovatio Brutalis">
       </picture></div>
       <h1>${escapeHtml(page.heading)}</h1>
       <p class="tagline">${escapeHtml(page.intro || page.description)}</p>
-    </section>
+    </section>`}
     ${content}
-    <section class="card" id="${en ? "contact" : "kontakt"}" data-card-id="contact" style="margin-top:28px;">
+    ${layout.contact || `<section class="card" id="${en ? "contact" : "kontakt"}" data-card-id="contact" style="margin-top:28px;">
       <h2>${en ? "Contact" : "Kontakt"}</h2>
       <p>${en ? "Email" : "E-post"}: <a href="mailto:m.arlemark@innovatio-brutalis.se">m.arlemark@innovatio-brutalis.se</a></p>
       <p>Innovatio Brutalis · Malmö, Skåne, ${en ? "Sweden" : "Sverige"}</p>
-    </section>
+    </section>`}
     <footer>
       <div>Innovatio Brutalis™ — ${en ? "Trademark pending registration with PRV (Sweden)." : "Varumärket är föremål för registrering hos PRV (Sverige)."}</div>
       <div>© <span id="y"></span> Innovatio Brutalis</div>
