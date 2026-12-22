@@ -38,6 +38,10 @@ export const onRequestPost = async ({ request, env }) => {
       expectedAction: "print_quote", expectedHostname: new URL(request.headers.get("Origin")).hostname,
     });
     if (!valid) return reply(403);
+  } catch {
+    return reply(504);
+  }
+  try {
     const text = [
       "Offertförfrågan för 3D-print", "",
       "E-post  " + email,
