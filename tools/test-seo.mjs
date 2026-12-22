@@ -651,9 +651,10 @@ test("Only validated enquiries from the site can reach the fixed workshop addres
     }),
   });
   const calls = [];
-  let action = "print_quote", hostname = new URL(origin).hostname, delivered = true;
+  let action = "print_quote", hostname = new URL(origin).hostname, delivered = true, verifierOnline = true;
   t.mock.method(globalThis, "fetch", async (url, opts) => {
     if (url === "https://challenges.cloudflare.com/turnstile/v0/siteverify") {
+      if (!verifierOnline) throw new Error("Verifier offline");
       return Response.json({ success: true, action, hostname });
     }
     assert.equal(url, "https://api.resend.com/emails");
@@ -676,6 +677,11 @@ test("Only validated enquiries from the site can reach the fixed workshop addres
   hostname = new URL(origin).hostname;
   assert.equal((await onRequestPost(context({}, { EMAIL_PROVIDER: "disabled" }))).status, 503);
   assert.equal((await onRequestPost(context({}, { DEV_MODE: true, TURNSTILE_SECRET: "" }))).status, 403);
+  verifierOnline = false;
+  const unavailable = await onRequestPost(context());
+  assert.equal(unavailable.status, 504);
+  assert.deepEqual(await unavailable.json(), { ok: false });
+  verifierOnline = true;
   assert.equal(calls.length, 0);
   delivered = false;
   assert.equal((await onRequestPost(context())).status, 502);

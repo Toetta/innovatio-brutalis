@@ -201,7 +201,7 @@ export const pageHtml = (page, content, schemas = [], layout = {}) => {
 <body>
   <div class="container">
     <div id="site-topbar"></div>
-    <script defer src="/assets/site.js${page.nav === "print" ? "?v=quote1" : ""}"></script>
+    <script defer src="/assets/site.js${page.nav === "print" ? "?v=quote2" : ""}"></script>
     <script defer src="/assets/site-deeplinks.js"></script>
     ${layout.hero || `<section class="hero" style="text-align:left;">
       <div class="brand-hero"><picture>
